@@ -2,3 +2,4 @@
 species/art/*/work/
 species/safari/*/work/
 __pycache__/
+bundles/dist/
