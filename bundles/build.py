@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the pack's bundle files (QRX's docs/CORE.md, "Bundles") from this working tree into bundles/dist/.
+"""Builds the pack's bundle files (QRX's docs/BUNDLES.md) from this working tree into bundles/dist/.
 
     python3 -I bundles/build.py [--release N] [--keep-raw]   write the .pak files and pack.json
     python3 -I bundles/build.py --check                      read back what is in bundles/dist/ and check it
@@ -7,7 +7,7 @@
 Standard library only. It publishes nothing: no git, no network. The web copies are never touched; the documents
 and catalogs in the packs are copies in which every https address on the pack's domain becomes a pack address.
 
-A .pak file is one xz stream of the format 1 container (QRX's docs/CORE.md, "Format 1": magic, index, entries); the owner,
+A .pak file is one xz stream of the format 1 container (QRX's docs/BUNDLES.md: magic, index, entries); the owner,
 2026-12-13: "what if we just unzipped the whole files after we get them, not as requested?", "look at voicelib, it
 used a similar zipping" and "no .xz extension, .pak is our extension". Compressed as VoiceLib's packs are: LZMA2,
 preset 6 (an 8 MiB dictionary, VoiceLib's DICT_MAX, so a phone decodes it in about 13 MB), check CRC64 (the xz
@@ -18,10 +18,9 @@ is not a release file and pack.json does not name it.
 
 The packs, one file each, named <pack>.pak (the owner, 2026-12-13); pack.json lists them in this order:
     app          app.pak (need always): the demo glyphs, the TV habitats and their scenery, the welcome's picture,
-                 the glyphs' own models and sounds, the soundscapes: soundscapes/index.json and the files the
-                 apps fetch from it (the night beds and the cues; day beds are never fetched, play::ambience::BED_PART),
-                 and the welcome's creature under welcome/ (see WELCOME), so the welcome runs with app.pak alone
-    world       world.pak (always): the base, on every device: the species documents, species/index.json,
+                 the glyphs' own models and sounds, and the soundscapes: soundscapes/index.json and the files the
+                 apps fetch from it (the night beds and the cues; day beds are never fetched, play::ambience::BED_PART)
+    world        world.pak (always): the base, on every device: the species documents, species/index.json,
                  species/safari.json, species/sounds/, the food plants' models (models/plant-*.glb, models/bush.glb)
                  and the full creature models, species and safari, under their plain names
     world.low    world.low.pak (always): a layer on top of world: every .low.glb, stored under the plain name
@@ -29,15 +28,6 @@ The packs, one file each, named <pack>.pak (the owner, 2026-12-13); pack.json li
 Addresses on the pack's domain become pack://app/ or pack://world/ addresses; no packed document keeps an https
 address on the pack's domain. A pack://world/ path must be in world itself; the layers hold only copies of paths
 world has (the owner: ".low and .quests are layers on top of it").
-
-The welcome's creature (WELCOME; the owner, 2026-12-16: "copy the 'welcome' creature to the App.pak") is a
-self-contained copy in app.pak, beside the hedgehog world keeps as a species, so a device can run the welcome before
-it has downloaded world: welcome/thornback-hedgehog.json, the species document in which every address on the pack's
-domain is a pack://app/welcome/<file name> address, and every file it names, under welcome/. The list of files is
-read from the document, never written here; a source may be swapped (the model is the .quest.glb, one plain glTF
-every device reads, since the app pack has no layers), and the stored model must use none of QUEST_UNREADABLE and
-carry everything inside it. An address the copy cannot place, a $ref, or a pack address in the source fails the
-build. world's entries are not changed by it. --check reads the copy back out of app.pak.
 """
 
 import argparse
@@ -117,85 +107,6 @@ def sound_files():
     return sorted(set(out))
 
 
-# The welcome's creature, copied whole into app.pak (the docstring says why). The document is stored as <folder><its
-# file name>. Every address on the pack's domain in it names a file stored as <folder><the address's file name>,
-# read from `sources` when the address's path is a key there and from that path itself otherwise; the copy names it
-# as pack://<pack>/<folder><file name>. Nothing else is listed here: the files come from the document.
-WELCOME = {
-    "pack": "app",
-    "folder": "welcome/",
-    "document": "species/creatures/thornback-hedgehog.json",
-    "sources": {
-        # One model for every device, under the plain name (the app pack has no layers): the Quest's copy, plain glTF.
-        "species/models/thornback-hedgehog.glb": "species/models/thornback-hedgehog.quest.glb",
-    },
-}
-# A string in a copied document that ends so is taken for a file reference: it must be an address on the pack's domain.
-FILE_TAIL = re.compile(r"\.(json|glb|gltf|bin|wav|mp3|ogg|m4a|png|jpe?g|webp|ktx2|mp4|onnx)$", re.IGNORECASE)
-
-
-def welcome_copy():
-    """The welcome's copy as (stored path of its document, {stored path: source path} of the files it names,
-    {https address: pack address}). Raises on anything the copy cannot place."""
-    folder, pack = WELCOME["folder"], WELCOME["pack"]
-    src_doc = WELCOME["document"]
-    with open(os.path.join(ROOT, src_doc), "rb") as f:
-        doc = json.loads(f.read().decode("utf-8"))
-    doc_stored = folder + os.path.basename(src_doc)
-    problems = []
-    addresses = []
-
-    def walk(value, field):
-        if isinstance(value, dict):
-            for k, v in value.items():
-                if k == "$ref":
-                    problems.append(f"{field}.$ref: {v!r} (a fragment the copy would have to carry)")
-                walk(v, k)
-        elif isinstance(value, list):
-            for v in value:
-                walk(v, field)
-        elif isinstance(value, str):
-            if value.startswith(WEB):
-                addresses.append((field, value))
-            elif "qrx-pack.apphaus.us" in value:
-                problems.append(f"{field}: the pack's domain inside a longer string: {value!r}")
-            elif value.lower().startswith("pack:"):
-                problems.append(f"{field}: a pack address in the source: {value!r}")
-            elif FILE_TAIL.search(value):
-                problems.append(f"{field}: {value!r} looks like a file the copy does not place")
-
-    walk(doc, None)
-    files_ = {}
-    mapping = {}
-    used = set()
-    for field, value in addresses:
-        path = value[len(WEB):]
-        if "?" in path or "#" in path or path == "" or path.endswith("/"):
-            problems.append(f"{field}: {value} is not one file")
-            continue
-        src = WELCOME["sources"].get(path, path)
-        used.add(path)
-        stored = folder + path.rsplit("/", 1)[-1]
-        if not valid_path(stored) or is_copy(stored) or stored == doc_stored:
-            problems.append(f"{field}: {value} cannot be stored as {stored}")
-            continue
-        if not os.path.isfile(os.path.join(ROOT, src)):
-            problems.append(f"{field}: {value}: its source {src} is not in the tree")
-            continue
-        if files_.get(stored, src) != src:
-            problems.append(f"{field}: {stored} comes from both {files_[stored]} and {src}")
-            continue
-        files_[stored] = src
-        mapping[value] = f"pack://{pack}/{stored}"
-    for path in sorted(set(WELCOME["sources"]) - used):
-        problems.append(f"WELCOME's sources names {path}, which the document does not")
-    if not files_:
-        problems.append("the document names no file on the pack's domain")
-    if problems:
-        raise BuildError(f"the welcome's copy of {src_doc}:\n    " + "\n    ".join(problems))
-    return doc_stored, files_, mapping
-
-
 def sources():
     """Each pak's entries as {stored path: source path}, built from the tree. Fails on a stored path with two sources."""
     creature_models = [p for p in files("species/models/*.glb") + files("species/safari/*/*.glb")]
@@ -241,15 +152,6 @@ def sources():
                 continue
             entries[stored] = src
         out[key] = {"pack": pack, "need": need, "entries": entries}
-    # The welcome's copy, stored where WELCOME says and not under the source's name.
-    doc_stored, welcome_files, mapping = welcome_copy()
-    target = out[WELCOME["pack"]]["entries"]
-    for stored, src in [(doc_stored, WELCOME["document"])] + sorted(welcome_files.items()):
-        if stored in target:
-            problems.append(f"{WELCOME['pack']}: {stored} comes from both {target[stored]} and the welcome's copy")
-            continue
-        target[stored] = src
-    out[WELCOME["pack"]]["welcome"] = {"document": doc_stored, "files": welcome_files, "mapping": mapping}
     # The layers hold only copies of what the base has.
     for key in ("world.low", "world.quest"):
         for stored, src in out[key]["entries"].items():
@@ -371,75 +273,6 @@ def glb_extensions(path):
         return set(json.loads(f.read(n)).get("extensionsUsed", []))
 
 
-def welcome_model_problems(data, name):
-    """What is wrong with a model in the welcome's copy, which every device reads under its plain name: not a
-    binary glTF, an extension a Quest cannot read, or a buffer or image kept outside the file."""
-    if len(data) < 20 or data[:4] != b"glTF":
-        return [f"{name}: not a binary glTF"]
-    n = struct.unpack("<I", data[12:16])[0]
-    gltf = json.loads(data[20:20 + n])
-    out = []
-    bad = (set(gltf.get("extensionsUsed", [])) | set(gltf.get("extensionsRequired", []))) & QUEST_UNREADABLE
-    if bad:
-        out.append(f"{name}: uses {sorted(bad)}, which a Quest cannot read")
-    for kind in ("buffers", "images"):
-        for item in gltf.get(kind, []):
-            if "uri" in item:
-                out.append(f"{name}: {kind} names {item['uri'][:60]!r} outside the file")
-    return out
-
-
-def check_welcome(raw, entries, base):
-    """Reads the welcome's copy back out of the app pak (an unpacked container) and checks it. Returns a summary."""
-    folder, pack = WELCOME["folder"], WELCOME["pack"]
-    rows = {e["path"]: e for e in entries}
-
-    def entry(path):
-        e = rows[path]
-        with open(raw, "rb") as f:
-            f.seek(base + e["offset"])
-            return f.read(e["length"])
-
-    doc_stored = folder + os.path.basename(WELCOME["document"])
-    if doc_stored not in rows:
-        raise BuildError(f"{pack}.pak: no {doc_stored}")
-    doc = json.loads(entry(doc_stored).decode("utf-8"))
-    problems = []
-    named = set()
-
-    def walk(value, field):
-        if isinstance(value, dict):
-            for k, v in value.items():
-                walk(v, k)
-        elif isinstance(value, list):
-            for v in value:
-                walk(v, field)
-        elif isinstance(value, str):
-            if "qrx-pack.apphaus.us" in value:
-                problems.append(f"{field}: an address on the pack's domain: {value}")
-            elif value.lower().startswith("pack:"):
-                prefix = f"pack://{pack}/{folder}"
-                if not value.startswith(prefix):
-                    problems.append(f"{field}: {value} is not a {prefix} address")
-                elif value[len(f"pack://{pack}/"):] not in rows:
-                    problems.append(f"{field}: {value} is not in {pack}.pak")
-                else:
-                    named.add(value[len(f"pack://{pack}/"):])
-
-    walk(doc, None)
-    if not named:
-        problems.append("names no file of its own")
-    for path in sorted(named):
-        if path.endswith(".glb"):
-            problems.extend(welcome_model_problems(entry(path), path))
-    strays = sorted(p for p in rows if p.startswith(folder) and p != doc_stored and p not in named)
-    if strays:
-        problems.append(f"{folder} holds files the copy does not name: {', '.join(strays)}")
-    if problems:
-        raise BuildError(f"{pack}.pak: the welcome's copy {doc_stored}:\n    " + "\n    ".join(problems))
-    return f"{doc_stored} names {len(named)} files, all in {pack}.pak: " + ", ".join(sorted(named))
-
-
 def relative_refs(docs, world, app):
     sound = app
     """Relative references the apps resolve against a document's own address or its base; those not in any pak.
@@ -490,7 +323,7 @@ def relative_refs(docs, world, app):
 
 
 # ---------------------------------------------------------------------------------------------------------------
-# The .pak writer (QRX's docs/CORE.md, "Format 1")
+# The .pak writer (docs/BUNDLES.md, "Format 1, as built")
 
 PATH_RULE = re.compile(r"^[^/]+(/[^/]+)*$")
 
@@ -609,9 +442,8 @@ def decompress(source, target):
 
 
 def read_pak(path):
-    """Reads a .pak as an app would and checks it. Returns (pack, entry count, entries' bytes, the entries, the
-    offset of the first entry's bytes). Raises on anything wrong, bytes after the last entry included (an app's
-    unpack refuses them)."""
+    """Reads a .pak as an app would and checks it. Returns (pack, entry count, entries' bytes). Raises on anything
+    wrong, bytes after the last entry included (an app's unpack refuses them)."""
     total = os.path.getsize(path)
     with open(path, "rb") as f:
         magic = f.read(8)
@@ -671,7 +503,7 @@ def read_pak(path):
         end = base + max((s[1] for s in spans), default=0)
         if end != total:
             raise BuildError(f"{path}: {total - end} bytes after the last entry")
-    return index.get("pack"), len(entries), sum(e["length"] for e in entries), entries, base
+    return index.get("pack"), len(entries), sum(e["length"] for e in entries)
 
 
 def check():
@@ -698,12 +530,9 @@ def check():
             if sha256_file(path) != item["sha256"]:
                 raise BuildError(f"{name}: sha256 differs from pack.json")
             raw = path + ".check.tmp"
-            welcome = None
             try:
                 raw_size = decompress(path, raw)
-                inner, count, unpacked, entries, base = read_pak(raw)
-                if pack == WELCOME["pack"]:
-                    welcome = check_welcome(raw, entries, base)
+                inner, count, unpacked = read_pak(raw)
             finally:
                 if os.path.exists(raw):
                     os.remove(raw)
@@ -714,8 +543,6 @@ def check():
             total += size
             raw_total += raw_size
             print(f"  ok  {name:24} {pack:12} {count:5} entries  {mb(raw_size)} raw  {mb(size)} xz")
-            if welcome:
-                print(f"  ok  the welcome's copy: {welcome}")
     print(f"  all files match pack.json; {mb(raw_total)} raw, {mb(total)} xz in all")
 
 
@@ -735,32 +562,11 @@ def build(release, keep_raw=False):
     # The documents: parse, rewrite, serialize. Everything else is copied as it is.
     contents = {}
     docs = {}
-    welcome = plan[WELCOME["pack"]]["welcome"]
     for key, pak in plan.items():
         contents[key] = {}
         for stored, src in pak["entries"].items():
             full = os.path.join(ROOT, src)
-            if key == WELCOME["pack"] and stored == welcome["document"]:
-                # The welcome's copy: its own addresses (welcome_copy placed every one), not world's.
-                with open(full, "rb") as f:
-                    value = json.loads(f.read().decode("utf-8"))
-                mapping = welcome["mapping"]
-
-                def swap(v):
-                    if isinstance(v, dict):
-                        return {k: swap(x) for k, x in v.items()}
-                    if isinstance(v, list):
-                        return [swap(x) for x in v]
-                    return mapping.get(v, v) if isinstance(v, str) else v
-
-                new = swap(value)
-                contents[key][stored] = dump(new)
-                count_key = ("welcome copy", "(all)", WELCOME["pack"])
-                rewriter.counts[count_key] = rewriter.counts.get(count_key, 0) + len(mapping)
-                left = []
-                find_https(new, stored, left)
-                rewriter.left.extend(left)
-            elif src.endswith(".json"):
+            if src.endswith(".json"):
                 with open(full, "rb") as f:
                     value = json.loads(f.read().decode("utf-8"))
                 new = rewriter.walk(value, src, kind_of(src))
@@ -789,11 +595,6 @@ def build(release, keep_raw=False):
                     errors.append(f"{src}: not a binary glTF")
                 elif ext & QUEST_UNREADABLE:
                     errors.append(f"{src}: has no .quest copy and uses {sorted(ext & QUEST_UNREADABLE)}")
-    # The welcome's models: one file a model for every device, a Quest included.
-    for stored, src in welcome["files"].items():
-        if stored.endswith(".glb"):
-            with open(os.path.join(ROOT, src), "rb") as f:
-                errors.extend(welcome_model_problems(f.read(), f"{stored} (from {src})"))
 
     if errors:
         raise BuildError("\n  ".join(errors))
@@ -871,9 +672,6 @@ def build(release, keep_raw=False):
     sound_files_in = [p for p in plan["app"]["entries"] if p.startswith("soundscapes/")]
     print(f"soundscapes in app.pak: {SOUND_INDEX}, {sum(1 for p in sound_files_in if '/beds/' in p)} night beds, "
           f"{sum(1 for p in sound_files_in if '/cues/' in p)} cues")
-    print(f"the welcome's copy in {WELCOME['pack']}.pak:")
-    for stored, src in [(welcome["document"], WELCOME["document"])] + sorted(welcome["files"].items()):
-        print(f"  {stored:40} from {src}")
     print(f"warnings ({len(warnings)}):")
     for w in warnings:
         print("  " + w)
