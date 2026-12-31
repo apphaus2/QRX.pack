@@ -90,8 +90,14 @@ def register(d, rarity):
     return d.get("speech", rarity.get("speech"))
 
 
+def closing(shared, speech):
+    """What a creature is and how it is with children: its register's own line (`closings`, a ghost is no wild
+    animal), or the one every other creature shares."""
+    return shared.get("closings", {}).get(speech, shared["closing"])
+
+
 def persona(shared, d, speech):
-    return " ".join(part.strip() for part in (d["prompt"], shared["registers"][speech], shared["nature"], shared["closing"], shared["language"], shared["secret"]))
+    return " ".join(part.strip() for part in (d["prompt"], shared["registers"][speech], shared["nature"], closing(shared, speech), shared["language"], shared["secret"]))
 
 
 def build(shared, d, speech, trick_rules):
@@ -187,6 +193,9 @@ def shared_faults(shared, tempers, meanings):
         faults.append("registers must map each speech register to one line, in the first person, that tells the creature how to speak")
     for key in ("nature", "closing", "secret"):
         if not plain(shared.get(key)): faults.append("%s must be one line of text with no braces" % key)
+    closings = shared.get("closings", {})
+    if not isinstance(closings, dict) or any(not plain(text) or not re.match(r"^I\b", text) for text in closings.values()) or (isinstance(registers, dict) and set(closings) - set(registers)):
+        faults.append("closings must map a speech register to one line, in the first person, with no braces, that takes the place of closing for it")
     line = shared.get("language")
     if not isinstance(line, str) or not line.strip() or "\n" in line or tokens_in(line) != ["language"] or token_faults(line, ["language"]):
         faults.append("language must be one line that uses the token {language} and no other")

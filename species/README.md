@@ -278,8 +278,9 @@ The apps let a person talk to a scene: push-to-talk reaches each actor as a `spo
 a `prompt` for that, and the build writes it into the creature's document as its actor's mind. Two rules hold for
 every creature:
 
-- **With AI behind it, it speaks**, in the register of its kind: a mouse like a small child, an old owl in full
-  sentences.
+- **With AI behind it, it speaks**, in the register of its kind: a mouse in a few wary words, an old owl in full
+  sentences. Every register is a wild animal's (scent, sound, food, weather, danger, its patch and its kind), never
+  a child's.
 - **Without AI, or when nobody is attending to it, it goes back to sounds.** It never says a word unless a model
   wrote it, and nothing but the player speaking to it or tapping it can reach the model.
 
@@ -297,7 +298,7 @@ A prompt is written once for the species and filled in for the individual. A tok
 | `{language}` | the English name of the language the player talks in | "answer in" | `German` (the app's listening language) | `English` (`tokens.language` in `mind.json`) |
 
 `{language}` is used once, by the line every persona shares (`language` in `mind.json`): "Whatever language my
-words here are in, I always answer in {language}, the language the child speaks to me in." The prompt stays
+words here are in, I always answer in {language}, the language the one talking to me speaks." The prompt stays
 English; the model answers in the player's language. An app that fills no language leaves the default, English.
 
 The document's header carries what an app needs to fill them with nothing else to hand: `tokens` is what each token
@@ -318,14 +319,23 @@ piece of life information is a new token: give it a default and use it.
 
 `speech` in a definition, or its rarity's default (`speech` in `rarity.json`). Each register is one plain
 instruction in `mind.json` (`registers`), which the build puts after the prompt, so the model is told how to speak in
-words it can follow, not only that the creature is "child-like":
+words a small on-device model can follow: how much it says and what a wild animal has on its mind. No register
+names a child or an age: a common creature says less, it does not talk like a baby.
 
 | register | default for | the creature is told |
 | --- | --- | --- |
-| `little` | common, uncommon | "I talk like a very small child: three to six little words at a time, about what I see, what I want and how I feel. My own animal worries keep pulling my thoughts away." |
-| `simple` | rare | "I talk the way a child of six or seven does: one or two short, simple sentences of everyday words, full of wonder and of questions of my own." |
-| `clear` | epic | "I speak in clear, complete sentences, one or two at a time, calmly and plainly, like someone who has seen a good deal and is in no hurry." |
-| `thoughtful` | legendary | "I speak in full, thoughtful sentences, never more than two at a time, choosing each word with care, like one who has had a long while to think." |
+| `little` | common, uncommon | "I speak as a small wild animal would: a few plain words at a time, never a long sentence, about what I smell, hear and want right now, like food, shelter, weather and danger. Part of me is always listening for trouble, and a sound of my own kind often slips in." |
+| `simple` | rare | "I speak as a watchful wild animal would: one or two short, plain sentences about scents and sounds, food and weather, my own patch and my kind. I am curious about whoever comes near, and now and then I ask what they are doing here." |
+| `clear` | epic | "I speak in one or two clear, complete sentences, calm and sure, as an animal that knows its territory well: its seasons, its dangers and where the food is. I have watched a good deal and I am in no hurry." |
+| `thoughtful` | legendary | "I speak in full, unhurried sentences, never more than two at a time, as an old and rare animal that has seen many seasons. I know the land, the weather and my kind, and I choose each word with care." |
+| `ghost` | no rarity; a ghost's definition names it | "I speak as a gentle old ghost would: one or two short, quiet sentences, a little old-fashioned, about this place as I remember it, the weather, the seasons and who passes by. I am never frightening and never sad, I do not talk about death or graves, and I ask kindly after whoever has come." |
+
+`ghost` is for the ghosts found in burial grounds, which no species uses yet. A register may have a closing of its
+own (`closings` in `mind.json`, by register), which takes the place of the shared `closing` in its personas: a ghost
+is told "I am a friendly ghost, not a person or an assistant, and I know only this quiet place and what I remember
+of it. I am always kind and gentle with children, and anything unkind, unsafe or grown-up I do not understand."
+where every other creature is told "I am a wild animal ...". The second sentence, the kindness and safety rule, is
+the same in both and must stay so.
 
 Rarity is only the default: a rare owl is `clear`, a rare jerboa `little`, a legendary fox or hare `clear`. The
 prompt gives the voice its character (what it sounds like, what it talks about); the register gives it its length.
@@ -413,7 +423,7 @@ again.
 - Give the voice a character, not a length: "My voice is gruff and snuffly but kind, and I talk mostly about smells
   and supper." The register says how much it says; do not repeat it, and do not contradict it.
   - `little`: write a small, busy, easily distracted animal with two or three things on its mind.
-  - `simple`: the same, with room for wonder and a question back.
+  - `simple`: the same, with room for curiosity and a question back.
   - `clear`: an animal with some standing: calm, sure, a little dry or grand.
   - `thoughtful`: a legendary with a character of its own; say what it cares about and how it carries itself. An
     old owl is not a harvest hare.
