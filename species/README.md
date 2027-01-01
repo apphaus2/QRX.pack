@@ -190,7 +190,7 @@ skin's finer grid) and at most 256 KB as GitHub Pages sends it, gzipped (the lar
 clips `idle` and the habitat's moving clip, both looping, and a one-shot clip for each trick the species animates. A walker's origin is on the ground under it, a swimmer's or flier's at mid-body. Plain coloured
 materials (no textures), emissive for the glow.
 
-**A creature with art** (`art/<id>/mesh.glb` filed by `art/intake.py`, art/README.md; the first was the street
+**A creature with art** (`wild/<id>/mesh.glb` filed by MeshTool's `intake.py`, wild/README.md; the first was the street
 terrier, 2026-11-16) ships its art instead of the generated model, with two files: `models/<id>.glb` is `mesh.glb`
 (meshopt, 16-bit positions, KTX2 ETC1S textures) for the phones and TVs, and `models/<id>.quest.glb` is
 `mesh.quest.glb` (plain geometry, KTX2), which the Quest asks for first (JsonScene's `modelSuffix` ".quest"):

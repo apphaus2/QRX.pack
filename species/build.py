@@ -29,11 +29,11 @@ DEFAULT_SOUND_BASE = PACK + "species/sounds/"
 DEFAULT_MODEL_BASE = PACK + "species/models/"     # pulled by URL from this repository through GitHub Pages; nothing is bundled
 MAX_MODEL_BYTES = 448 * 1024       # 80 KB until 2026-11-12 (a trick is a clip); 96, then 160 on 2026-11-16: a beast is skinned (lib/skin.py); 448 since the skin's finer grid
 MAX_WIRE_BYTES = 256 * 1024        # what a phone downloads: GitHub Pages sends a .glb gzipped (a 157 KB model was 57 KB on the wire)
-# A creature with art filed (art/<id>/mesh.glb, the rigged mesh the image agent made: art/README.md) ships that mesh
+# A creature with art filed (wild/<id>/mesh.glb, the rigged mesh the image agent made: wild/README.md) ships that mesh
 # instead of the generated one: mesh.glb (meshopt, 16-bit positions, KTX2 textures) as models/<id>.glb for the phones
 # and TVs, and mesh.quest.glb (plain geometry, KTX2) as models/<id>.quest.glb, which the Quest asks for first
 # (JsonScene's modelSuffix ".quest"): Meta's reader stops the app on meshopt, 16-bit positions and Draco (2026-11-16).
-ART = os.path.join(HERE, "art")
+ART = os.path.join(HERE, "wild")
 MESHTOOL = os.path.join(os.path.dirname(HERE), "third_party", "MeshTool")      # the art pipeline: intake and the standard
 QUEST_SUFFIX = ".quest"
 LOW_SUFFIX = ".low"
@@ -408,12 +408,12 @@ def build_all(data, model_base, sound_base):
             # and each trick waits as long as the art's clip of it.
             art = art_meshes(d["id"])
             if art:
-                art_faults, art_facts = check_art(data, d, art[0], art[1], "art/%s/mesh.glb" % d["id"])
+                art_faults, art_facts = check_art(data, d, art[0], art[1], "wild/%s/mesh.glb" % d["id"])
                 if art_faults: faults += ["%s: %s" % (d["_where"], f) for f in art_faults]; continue
                 missing = [node for node in made.get("sockets", {}).values() if node not in art_facts["nodes"]]
-                if missing: faults.append("%s: art/%s/mesh.glb has no node %s for its sockets" % (d["_where"], d["id"], ", ".join(missing))); continue
+                if missing: faults.append("%s: wild/%s/mesh.glb has no node %s for its sockets" % (d["_where"], d["id"], ", ".join(missing))); continue
                 unanimated = sorted(set(made["tricks"]) - set(art_facts["clips"]))
-                if unanimated: faults.append("%s: art/%s/mesh.glb has no clip for the tricks %s" % (d["_where"], d["id"], ", ".join(unanimated))); continue
+                if unanimated: faults.append("%s: wild/%s/mesh.glb has no clip for the tricks %s" % (d["_where"], d["id"], ", ".join(unanimated))); continue
                 low, glb = glb, art[0]          # the drawn model stays beside the art, as <id>.low.glb
                 made["tricks"] = {trick_id: art_facts["clips"][trick_id]["seconds"] for trick_id in made["tricks"]}
             document = build_document(data, d, made, model_base, sound_base)
@@ -569,7 +569,7 @@ def check_model(data, d, glb, where):
 
 
 def art_meshes(species_id):
-    """(mesh.glb, mesh.quest.glb or None) as filed under art/<id>/, or None when the creature has no art mesh."""
+    """(mesh.glb, mesh.quest.glb or None) as filed under wild/<id>/, or None when the creature has no art mesh."""
     folder = os.path.join(ART, species_id)
     if not os.path.isfile(os.path.join(folder, "mesh.glb")): return None
     with open(os.path.join(folder, "mesh.glb"), "rb") as f: phone = f.read()
