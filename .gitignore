@@ -1,6 +1,8 @@
 .DS_Store
 species/wild/*/work/
+species/wild/legacy/*/work/
 species/cemetery/*/work/
 species/safari/*/work/
+species/safari/legacy/*/work/
 __pycache__/
 bundles/dist/

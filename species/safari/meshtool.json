@@ -1,5 +1,5 @@
 {
-  "_": "MeshTool project for the safari creatures in this folder. Pass --project species/safari (the default project is species/wild). Class and kind are in each safari.json, not in this file. Each creature is real size (the longest side in its prompt.md). Flora use the plant shape: a trunk and a crown, an idle sway, no walk.",
+  "_": "MeshTool project for the safari creatures in this folder. Pass --project species/safari (the default project is species/wild). Class and kind are in each safari.json, not in this file. Each creature is real size (the longest side in its prompt.md). The triangle band keeps the mesh Hunyuan builds. Flora and the mega class are in legacy/ and are not rebuilt.",
   "archetype": "safari",
   "creatures": {
     "african-elephant": "quadruped",
@@ -30,43 +30,16 @@
     "terror-crane": "bird",
     "orca": "fish",
     "giant-atlas-moth": "flyer",
-    "slab-back": "biped",
     "anvil-head": "biped",
-    "high-frill": "quadruped",
-    "timber-colossus": "quadruped",
-    "lantern-neck": "quadruped",
-    "dome-walker": "quadruped",
-    "needle-strider": "biped",
-    "harvest-strider": "biped",
-    "eave-walker": "quadruped",
-    "mast-neck": "quadruped",
-    "shutter-bill": "biped",
-    "dusk-hump": "quadruped",
-    "beam-crown": "quadruped",
-    "root-hall": "quadruped",
-    "baobab": "plant",
-    "dragon-blood-tree": "plant",
-    "giant-rhododendron": "plant",
-    "giant-sequoia": "plant",
-    "giant-tree-fern": "plant",
-    "lone-cypress": "plant",
-    "saguaro-giant": "plant",
-    "skyspire-bloom": "plant",
-    "umbrella-acacia": "plant",
-    "weeping-willow-giant": "plant"
+    "high-frill": "quadruped"
   },
   "centre": [
     "orca",
     "giant-atlas-moth"
   ],
-  "seeds": {
-    "dome-walker": 2345
-  },
   "triangles": {
     "bands": [
-      {"under": 10, "count": 10000},
-      {"under": 40, "count": 25000},
-      {"count": 50000}
+      {"count": 500000}
     ]
   },
   "turns": {
@@ -76,11 +49,6 @@
     "african-elephant": 90,
     "dromedary-camel": 90,
     "grizzly-bear": 90,
-    "white-rhino": 90,
-    "timber-colossus": 90,
-    "dome-walker": 90,
-    "needle-strider": 90,
-    "dusk-hump": 90,
-    "root-hall": 90
+    "white-rhino": 90
   }
 }

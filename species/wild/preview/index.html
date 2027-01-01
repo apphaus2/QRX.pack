@@ -162,8 +162,25 @@ function measure(gltf, s) {
   return { centre: box.getCenter(new THREE.Vector3()), size: box.getSize(new THREE.Vector3()) };
 }
 
+function stand(gltf) {
+  // The packer stores the quantize scale on the mesh and again in the
+  // inverse binds. Skinning already returns metres, so the mesh scale would
+  // shrink the creature to a speck. Drop that second scale.
+  gltf.scene.traverse(obj => {
+    if (!obj.isSkinnedMesh || !obj.skeleton || !obj.skeleton.boneInverses.length) return;
+    const s = obj.scale.x;
+    if (!(s > 0) || s > 0.01) return;
+    const inv = obj.skeleton.boneInverses[0].elements;
+    const baked = Math.hypot(inv[0], inv[1], inv[2]);
+    if (Math.abs(baked - s) / s > 0.05) return;
+    obj.scale.set(1, 1, 1);
+  });
+  gltf.scene.updateMatrixWorld(true);
+}
+
 function show(view, gltf) {
   if (!views.includes(view)) return;      // the page was laid out again while this one loaded
+  stand(gltf);
   const { centre, size } = measure(gltf, view.art ? species[view.id] : null);
   gltf.scene.position.sub(centre);
   // A card switched between its simpler and its full model shows only the new one.
@@ -186,6 +203,7 @@ function show(view, gltf) {
 /**
  * Loads [file] into [view] and answers [then] with true once it shows, false (and the error) if it could not: each try
  * answers once, loaded, failed or out of time, and a try out of time makes the texture workers afresh before the next.
+ * A file other than the full model, once its tries are spent, is loaded once more as the full model.
  */
 function loadModel(view, s, file, then) {
   // The thin line under the square: amber as the file comes in, green once it shows, red if it would not.
@@ -212,6 +230,7 @@ function loadModel(view, s, file, then) {
       if (gltf) { view.art = file === s.model && s.art; view.file = file; show(view, gltf); then(true); return; }
       if (timedOut) fresh();
       if (left > 0) { setTimeout(() => attempt(left - 1), 400); return; }
+      if (file !== s.model) { setTimeout(() => loadModel(view, s, s.model, reply), 400); return; }
       console.error(file, error);
       then(false, error);
     };

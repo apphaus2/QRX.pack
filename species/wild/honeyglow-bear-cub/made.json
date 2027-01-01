@@ -2,35 +2,37 @@
   "files": {
     "mesh.glb": {
       "from": "mesh.glb",
-      "sha256": "e4c7c69aa8b80f6b29f96d8951e73063474d63a5cad3060d77db97ef51fed6d5",
+      "sha256": "8b63b3263838f62f3d3e1dbff74e7cd5b47728b3943fad5cf12f1a7fcd1af604",
       "tool": "make.py hunyuan-template",
-      "date": "2026-11-17",
-      "notes": [],
+      "date": "2027-01-01",
+      "notes": [
+        "40000 triangles, over the 10000 guideline (fine where the shape needs it)"
+      ],
       "facts": {
-        "bytes": 1195024,
+        "bytes": 1285876,
         "extensionsUsed": [
           "KHR_mesh_quantization",
           "EXT_meshopt_compression",
           "KHR_texture_transform",
           "KHR_texture_basisu"
         ],
-        "triangles": 9500,
-        "vertices": 8884,
+        "triangles": 40000,
+        "vertices": 25427,
         "box": [
           [
-            -0.0436,
+            -0.0351,
             0.0,
             -0.1225
           ],
           [
-            0.0437,
-            0.1477,
+            0.0351,
+            0.081,
             0.1225
           ]
         ],
         "size": [
-          0.0873,
-          0.1477,
+          0.0702,
+          0.081,
           0.245
         ],
         "textures": [
@@ -42,7 +44,7 @@
             ],
             "levels": 11,
             "supercompression": "Zstandard",
-            "bytes": 1030708
+            "bytes": 921474
           }
         ],
         "skinned": true,
@@ -59,32 +61,34 @@
     },
     "mesh.quest.glb": {
       "from": "mesh.quest.glb",
-      "sha256": "a1c2de1dbd8d8c8179430c4015ba36fa63378a56bfba07e004d0efe4dcc7466f",
+      "sha256": "53fb0f21ef3e3d1cf13adc3eeea1d5fb665d44acdad847ba2f65d5ca21642db6",
       "tool": "make.py hunyuan-template",
-      "date": "2026-11-17",
-      "notes": [],
+      "date": "2027-01-01",
+      "notes": [
+        "40000 triangles, over the 10000 guideline (fine where the shape needs it)"
+      ],
       "facts": {
-        "bytes": 1497228,
+        "bytes": 2232608,
         "extensionsUsed": [
           "KHR_texture_basisu"
         ],
-        "triangles": 9500,
-        "vertices": 8884,
+        "triangles": 40000,
+        "vertices": 25427,
         "box": [
           [
-            -0.0436,
-            0.0,
+            -0.0351,
+            0,
             -0.1225
           ],
           [
-            0.0437,
-            0.1477,
+            0.0351,
+            0.081,
             0.1225
           ]
         ],
         "size": [
-          0.0873,
-          0.1477,
+          0.0702,
+          0.081,
           0.245
         ],
         "textures": [
@@ -96,7 +100,7 @@
             ],
             "levels": 11,
             "supercompression": "Zstandard",
-            "bytes": 1030708
+            "bytes": 921474
           }
         ],
         "skinned": true,

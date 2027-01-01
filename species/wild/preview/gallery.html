@@ -110,8 +110,10 @@
   <canvas class="bigview"></canvas>
   <div class="bar"><b id="bigName"></b>
     <button data-bigclip="move">Walking</button><button data-bigclip="idle">Idle</button><button data-bigclip="still">Standing still</button>
+    <button id="trueSize" aria-pressed="false">True size</button>
     <span style="font-size:12px;color:var(--soft)">Drag to turn, scroll to zoom</span>
-    <button id="bigClose">Close</button></div>
+    <button id="bigClose">Close</button>
+    <span id="bigNote" style="flex-basis:100%;font-size:12px;color:var(--soft)"></span></div>
 </dialog>
 
 <script type="module">
@@ -221,7 +223,24 @@ function measure(gltf, s) {
   return { centre: box.getCenter(new THREE.Vector3()), size: box.getSize(new THREE.Vector3()) };
 }
 
+function stand(gltf) {
+  // The packer stores the quantize scale on the mesh and again in the
+  // inverse binds. Skinning already returns metres, so the mesh scale would
+  // shrink the creature to a speck. Drop that second scale.
+  gltf.scene.traverse(obj => {
+    if (!obj.isSkinnedMesh || !obj.skeleton || !obj.skeleton.boneInverses.length) return;
+    const s = obj.scale.x;
+    if (!(s > 0) || s > 0.01) return;
+    const inv = obj.skeleton.boneInverses[0].elements;
+    const baked = Math.hypot(inv[0], inv[1], inv[2]);
+    if (Math.abs(baked - s) / s > 0.05) return;
+    obj.scale.set(1, 1, 1);
+  });
+  gltf.scene.updateMatrixWorld(true);
+}
+
 function show(view, gltf, s) {
+  stand(gltf);
   const { centre, size } = measure(gltf, showsArt(s) ? s : null);
   gltf.scene.position.sub(centre);
   view.pivot.add(gltf.scene);
@@ -250,12 +269,16 @@ let lowRes = false;
 const showsArt = s => s.art && !(lowRes && s.low);
 
 function load(s, done) {
-  const file = lowRes && s.low ? s.low : s.model;
-  const attempt = left => loader.load(url(file), gltf => done(gltf), undefined, error => {
-    if (left > 0) return setTimeout(() => attempt(left - 1), 400);
-    done(null, error);
-  });
-  attempt(2);
+  // A missing simpler file is loaded once as the full model, with the same two retries. The full model does not fall back again.
+  const run = file => {
+    const attempt = left => loader.load(url(file), gltf => done(gltf), undefined, error => {
+      if (left > 0) return setTimeout(() => attempt(left - 1), 400);
+      if (file !== s.model) return setTimeout(() => run(s.model), 400);
+      done(null, error);
+    });
+    attempt(2);
+  };
+  run(lowRes && s.low ? s.low : s.model);
 }
 
 // ---- cards ----
@@ -398,28 +421,215 @@ document.getElementById("inApply").onclick = () => {
 
 // ---- the large view ----
 const big = document.getElementById("big"), bigCanvas = big.querySelector("canvas");
+const bigNote = document.getElementById("bigNote");
+const trueSize = document.getElementById("trueSize");
 const bigRenderer = new THREE.WebGLRenderer({ canvas: bigCanvas, antialias: true, alpha: true });
 bigRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-let bigView = null, bigControls = null;
+let bigView = null, bigControls = null, bigToken = 0, bigTrue = false;
+
+function longestMetres(size) {
+  if (typeof size === "number") return size > 0 ? size : 0;
+  if (!size || !size.length) return 0;
+  return Math.max(size[0] || 0, size[1] || 0, size[2] || 0);
+}
+
+function measureText(n) {
+  const rounded = Math.round(n * 100) / 100;
+  return String(rounded);
+}
+
+function longestText(size) {
+  const metres = longestMetres(size);
+  if (!metres) return "No size in the index";
+  return measureText(metres) + " m on the longest side";
+}
+
+function frameOf(gltf) {
+  const box = new THREE.Box3().setFromObject(gltf.scene);
+  return { centre: box.getCenter(new THREE.Vector3()), size: box.getSize(new THREE.Vector3()), minY: box.min.y };
+}
+
+function figure() {
+  const group = new THREE.Group();
+  const skin = new THREE.MeshLambertMaterial({ color: 0xe8a317 });
+  const leg = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.9, 0.18), skin);
+  leg.position.y = 0.45;
+  const torso = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.62, 0.22), skin);
+  torso.position.y = 1.21;
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 12), skin);
+  head.position.y = 1.86;
+  const canvas = document.createElement("canvas");
+  canvas.width = 128;
+  canvas.height = 64;
+  const paint = canvas.getContext("2d");
+  paint.fillStyle = "rgba(0,0,0,0.55)";
+  paint.fillRect(8, 10, 112, 44);
+  paint.fillStyle = "#fff";
+  paint.font = "bold 28px sans-serif";
+  paint.textAlign = "center";
+  paint.fillText("2 m", 64, 42);
+  const tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(canvas), transparent: true, depthTest: false }));
+  tag.position.y = 2.45;
+  tag.scale.set(1.6, 0.8, 1);
+  group.add(leg, torso, head, tag);
+  return group;
+}
+
+function dropProps(view) {
+  for (const child of view.scene.children.filter(child => child.name === "scale-prop")) view.scene.remove(child);
+}
+
+function clearPivot(view) {
+  while (view.pivot.children.length) view.pivot.remove(view.pivot.children[0]);
+}
+
+function resetModel(view) {
+  if (!view.gltf) return;
+  view.gltf.scene.removeFromParent();
+  view.gltf.scene.position.set(0, 0, 0);
+  view.gltf.scene.scale.set(1, 1, 1);
+  view.gltf.scene.rotation.set(0, 0, 0);
+}
+
+function fit(camera, box) {
+  const centre = box.getCenter(new THREE.Vector3());
+  const sphere = box.getBoundingSphere(new THREE.Sphere());
+  const fov = camera.fov * Math.PI / 180;
+  const dist = sphere.radius / Math.sin(fov / 2) * 0.85;
+  camera.position.set(centre.x + dist * 0.45, centre.y + sphere.radius * 0.15, centre.z + dist);
+  camera.near = Math.max(dist / 4000, 0.02);
+  camera.far = dist * 12;
+  camera.lookAt(centre);
+  camera.updateProjectionMatrix();
+  return centre;
+}
+
+function bindControls(camera, target) {
+  if (bigControls) bigControls.dispose();
+  bigControls = new OrbitControls(camera, bigCanvas);
+  bigControls.target.copy(target);
+  bigControls.update();
+}
+
+function applyFramed() {
+  const view = bigView;
+  const s = view.item;
+  resetModel(view);
+  clearPivot(view);
+  dropProps(view);
+  const { centre, size } = measure(view.gltf, showsArt(s) ? s : null);
+  view.gltf.scene.position.sub(centre);
+  view.pivot.add(view.gltf.scene);
+  if (s.habitat === "ground") {
+    const disc = shadow(Math.max(size.x, size.z) * 1.5);
+    disc.position.y = -size.y / 2 + 0.0005;
+    view.pivot.add(disc);
+  }
+  view.reach = Math.max(size.x, size.y, size.z) * 2.15 + 0.02;
+  view.camera.near = 0.005;
+  view.camera.far = Math.max(20, view.reach * 12);
+  view.camera.position.set(view.reach * 0.62, view.reach * 0.28, view.reach * 0.62);
+  view.camera.lookAt(0, 0, 0);
+  view.camera.updateProjectionMatrix();
+  view.pivot.rotation.y = 0;
+  bindControls(view.camera, new THREE.Vector3());
+  bigNote.textContent = longestText(s.size);
+}
+
+function applyTrue() {
+  const view = bigView;
+  const metres = longestMetres(view.item.size);
+  if (!metres) {
+    bigTrue = false;
+    trueSize.setAttribute("aria-pressed", "false");
+    applyFramed();
+    bigNote.textContent = "No size in the index.";
+    return;
+  }
+  resetModel(view);
+  clearPivot(view);
+  dropProps(view);
+  const frame = frameOf(view.gltf);
+  const longest = Math.max(frame.size.x, frame.size.y, frame.size.z);
+  const scale = longest > 1e-6 ? metres / longest : 1;
+  view.gltf.scene.scale.setScalar(scale);
+  view.gltf.scene.position.set(-frame.centre.x * scale, -frame.centre.y * scale, -frame.centre.z * scale);
+  const bottom = frame.minY * scale + view.gltf.scene.position.y;
+  view.gltf.scene.position.y -= bottom;
+  view.scene.add(view.gltf.scene);
+  const marker = figure();
+  marker.name = "scale-prop";
+  const half = Math.max(frame.size.x, frame.size.z) * scale / 2;
+  marker.position.set(half + 1.2, 0, 0);
+  view.scene.add(marker);
+  const span = Math.max(metres, 4);
+  const groundSize = Math.max(24, span * 4);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(groundSize, groundSize), new THREE.MeshLambertMaterial({ color: 0x9aa58a }));
+  ground.name = "scale-prop";
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.y = -0.02;
+  view.scene.add(ground);
+  const divisions = Math.min(80, Math.max(8, Math.round(groundSize / Math.max(span / 8, 1))));
+  const grid = new THREE.GridHelper(groundSize, divisions, 0x5c6654, 0x5c6654);
+  grid.name = "scale-prop";
+  view.scene.add(grid);
+  view.gltf.scene.updateWorldMatrix(true, true);
+  const box = new THREE.Box3().setFromObject(view.gltf.scene);
+  box.expandByPoint(new THREE.Vector3(marker.position.x - 0.8, 0, -0.8));
+  box.expandByPoint(new THREE.Vector3(marker.position.x + 0.8, 2.6, 0.8));
+  const centre = fit(view.camera, box);
+  bindControls(view.camera, centre);
+  bigNote.textContent = longestText(view.item.size) + ". The figure is 2 m.";
+}
+
+function placeBig() {
+  if (!bigView || !bigView.gltf) return;
+  if (bigTrue) applyTrue();
+  else applyFramed();
+}
+
 function enlarge(s) {
+  const token = ++bigToken;
+  bigTrue = false;
+  trueSize.setAttribute("aria-pressed", "false");
   document.getElementById("bigName").textContent = `${s.name}, ${s.species} (${s.id})`;
+  bigNote.textContent = longestText(s.size);
   bigCanvas.style.background = getComputedStyle(views.find(v => v.id === s.id).element).backgroundImage;
   bigView = stage(s);
+  bigView.item = s;
   big.showModal();
-  load(s, gltf => {
-    if (!gltf) return;
-    show(bigView, gltf, s);
-    bigView.camera.position.set(bigView.reach * 0.62, bigView.reach * 0.28, bigView.reach * 0.62);
-    bigView.pivot.rotation.y = 0;
-    if (bigControls) bigControls.dispose();
-    bigControls = new OrbitControls(bigView.camera, bigCanvas);
-    bigControls.target.set(0, 0, 0);
-    bigControls.update();
+  load(s, (gltf, error) => {
+    if (token !== bigToken || !bigView) return;
+    if (!gltf) {
+      bigNote.textContent = `could not load ${s.model}`;
+      console.error(s.model, error);
+      return;
+    }
+    bigView.gltf = gltf;
+    stand(gltf);
+    bigView.actions = {};
+    bigView.mixer = new THREE.AnimationMixer(gltf.scene);
+    for (const clip of gltf.animations) {
+      bigView.actions[clip.name] = bigView.mixer.clipAction(clip);
+      if (["swim", "walk", "fly"].includes(clip.name)) bigView.move = clip.name;
+    }
+    placeBig();
+    play(bigView);
   });
 }
+trueSize.onclick = () => {
+  if (!bigView || !bigView.gltf) return;
+  bigTrue = !bigTrue;
+  trueSize.setAttribute("aria-pressed", String(bigTrue));
+  placeBig();
+};
 for (const b of document.querySelectorAll("[data-bigclip]")) b.onclick = () => bigView && play(bigView, b.dataset.bigclip);
 document.getElementById("bigClose").onclick = () => big.close();
-big.addEventListener("close", () => { bigView = null; });
+big.addEventListener("close", () => {
+  bigToken++;
+  bigView = null;
+  if (bigControls) { bigControls.dispose(); bigControls = null; }
+});
 
 // ---- drawing: one renderer for every card, each card's view a viewport of the same canvas ----
 const canvas = document.getElementById("stage");

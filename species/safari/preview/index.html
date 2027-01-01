@@ -16,8 +16,10 @@
   The list is species/safari.json, read as ../../safari.json from this page.
   Each card loads ../<id>/mesh.glb and nothing else. A model that is not
   built yet fails on the card.
-  The cards frame each creature. The enlarged view can draw it at the index
-  size, with a 2 m figure on the same ground.
+  The cards frame each creature. The enlarged view draws the longest side
+  at the index metres, next to a 2 m figure on the same ground.
+  A skinned mesh that still carries the packer's quantize scale is set
+  back to 1, the same way the cemetery preview stands a figure up.
   three.js 0.160.0 from jsDelivr. The packed meshes need the KTX2 and meshopt decoders.
 -->
 <style>
@@ -221,6 +223,17 @@ function measureText(n) {
   return String(rounded);
 }
 
+function longestMetres(size) {
+  if (!size) return 0;
+  return Math.max(size[0] || 0, size[1] || 0, size[2] || 0);
+}
+
+function longestText(size) {
+  const metres = longestMetres(size);
+  if (!metres) return "No size in the index";
+  return measureText(metres) + " m on the longest side";
+}
+
 function sizeText(size) {
   if (!size) return "No size in the index";
   return `${measureText(size[0])} m wide, ${measureText(size[1])} m tall, ${measureText(size[2])} m long`;
@@ -234,14 +247,31 @@ function meta(item, facts) {
   const bits = [sizeText(item.size)];
   const homes = landsText(item.biomes);
   if (homes) bits.push(homes);
-  const triangles = item.triangles || (facts && facts.triangles);
-  const bytes = item.bytes || (facts && facts.bytes);
+  const triangles = (facts && facts.triangles) || item.triangles;
+  const bytes = (facts && facts.bytes) || item.bytes;
   if (triangles) bits.push(triangles + " triangles");
   if (bytes) bits.push(Math.round(bytes / 1024) + " KB");
   return bits.join(" · ");
 }
 
+function stand(gltf) {
+  // The packer stores the quantize scale on the mesh and again in the
+  // inverse binds. Skinning already returns metres, so the mesh scale would
+  // shrink the creature to a speck. Drop that second scale.
+  gltf.scene.traverse(obj => {
+    if (!obj.isSkinnedMesh || !obj.skeleton || !obj.skeleton.boneInverses.length) return;
+    const s = obj.scale.x;
+    if (!(s > 0) || s > 0.01) return;
+    const inv = obj.skeleton.boneInverses[0].elements;
+    const baked = Math.hypot(inv[0], inv[1], inv[2]);
+    if (Math.abs(baked - s) / s > 0.05) return;
+    obj.scale.set(1, 1, 1);
+  });
+  gltf.scene.updateMatrixWorld(true);
+}
+
 function show(view, gltf, facts) {
+  stand(gltf);
   const { centre, size, minY } = frameOf(gltf, facts);
   gltf.scene.position.sub(centre);
   view.pivot.add(gltf.scene);
@@ -451,13 +481,13 @@ function applyFramed() {
   view.camera.lookAt(0, 0, 0);
   view.pivot.rotation.y = 0;
   bindControls(view.camera, new THREE.Vector3());
-  bigNote.textContent = sizeText(view.item.size);
+  bigNote.textContent = longestText(view.item.size);
 }
 
 function applyTrue() {
   const view = bigView;
-  const drawn = view.item.size;
-  if (!drawn) {
+  const metres = longestMetres(view.item.size);
+  if (!metres) {
     bigTrue = false;
     trueSize.setAttribute("aria-pressed", "false");
     applyFramed();
@@ -468,19 +498,19 @@ function applyTrue() {
   clearPivot(view);
   dropProps(view);
   const frame = frameOf(view.gltf, view.facts);
-  const scale = new THREE.Vector3(1, 1, 1);
-  const mesh = [frame.size.x, frame.size.y, frame.size.z];
-  for (let i = 0; i < 3; i++) if (mesh[i] > 1e-6 && drawn[i] > 0) scale.setComponent(i, drawn[i] / mesh[i]);
-  view.gltf.scene.scale.copy(scale);
-  view.gltf.scene.position.set(-frame.centre.x * scale.x, -frame.centre.y * scale.y, -frame.centre.z * scale.z);
-  const bottom = frame.minY * scale.y + view.gltf.scene.position.y;
+  const longest = Math.max(frame.size.x, frame.size.y, frame.size.z);
+  const scale = longest > 1e-6 ? metres / longest : 1;
+  view.gltf.scene.scale.setScalar(scale);
+  view.gltf.scene.position.set(-frame.centre.x * scale, -frame.centre.y * scale, -frame.centre.z * scale);
+  const bottom = frame.minY * scale + view.gltf.scene.position.y;
   view.gltf.scene.position.y -= bottom;
   view.scene.add(view.gltf.scene);
   const marker = figure();
   marker.name = "scale-prop";
-  marker.position.set(drawn[0] / 2 + 1.2, 0, 0);
+  const half = Math.max(frame.size.x, frame.size.z) * scale / 2;
+  marker.position.set(half + 1.2, 0, 0);
   view.scene.add(marker);
-  const span = Math.max(drawn[0], drawn[1], drawn[2], 4);
+  const span = Math.max(metres, 4);
   const groundSize = Math.max(24, span * 4);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(groundSize, groundSize), new THREE.MeshLambertMaterial({ color: 0x9aa58a }));
   ground.name = "scale-prop";
@@ -491,14 +521,13 @@ function applyTrue() {
   const grid = new THREE.GridHelper(groundSize, divisions, 0x5c6654, 0x5c6654);
   grid.name = "scale-prop";
   view.scene.add(grid);
-  const box = new THREE.Box3();
-  box.expandByPoint(new THREE.Vector3(-drawn[0] / 2, 0, -drawn[2] / 2));
-  box.expandByPoint(new THREE.Vector3(drawn[0] / 2, drawn[1], drawn[2] / 2));
+  view.gltf.scene.updateWorldMatrix(true, true);
+  const box = new THREE.Box3().setFromObject(view.gltf.scene);
   box.expandByPoint(new THREE.Vector3(marker.position.x - 0.8, 0, -0.8));
   box.expandByPoint(new THREE.Vector3(marker.position.x + 0.8, 2.6, 0.8));
   const centre = fit(view.camera, box);
   bindControls(view.camera, centre);
-  bigNote.textContent = sizeText(drawn) + ". The figure is 2 m.";
+  bigNote.textContent = longestText(view.item.size) + ". The figure is 2 m.";
 }
 
 function placeBig() {
@@ -516,7 +545,7 @@ function enlarge(item) {
     button.setAttribute("aria-pressed", String(button.dataset.bigclip === bigClip));
   }
   document.getElementById("bigName").textContent = `${item.name} (${item.id})`;
-  bigNote.textContent = sizeText(item.size);
+  bigNote.textContent = longestText(item.size);
   bigView = stage(item);
   big.showModal();
   loadModel(item.model, async (gltf, error) => {
@@ -527,6 +556,7 @@ function enlarge(item) {
       return;
     }
     bigView.gltf = gltf;
+    stand(gltf);
     bigView.facts = await factsFor(item.id);
     if (token !== bigToken || !bigView) return;
     bigView.mixer = new THREE.AnimationMixer(gltf.scene);

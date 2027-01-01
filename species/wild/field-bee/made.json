@@ -2,20 +2,22 @@
   "files": {
     "mesh.glb": {
       "from": "mesh.glb",
-      "sha256": "9af90e43f3a1ef08b7cfb38895decd6ef4ec06e67506a731f2d6511b135687e6",
+      "sha256": "1bb01a8e551556bd153101dd9e50f64fb3447af1ef51e4065d0da40e07af9ec1",
       "tool": "make.py hunyuan-template",
-      "date": "2026-11-17",
-      "notes": [],
+      "date": "2027-01-01",
+      "notes": [
+        "40043 triangles, over the 10000 guideline (fine where the shape needs it)"
+      ],
       "facts": {
-        "bytes": 1067756,
+        "bytes": 1214080,
         "extensionsUsed": [
           "KHR_mesh_quantization",
           "EXT_meshopt_compression",
           "KHR_texture_transform",
           "KHR_texture_basisu"
         ],
-        "triangles": 9520,
-        "vertices": 7368,
+        "triangles": 40043,
+        "vertices": 25605,
         "box": [
           [
             -0.0324,
@@ -42,7 +44,7 @@
             ],
             "levels": 11,
             "supercompression": "Zstandard",
-            "bytes": 946988
+            "bytes": 903216
           }
         ],
         "skinned": true,
@@ -57,17 +59,19 @@
     },
     "mesh.quest.glb": {
       "from": "mesh.quest.glb",
-      "sha256": "1a139db43bf607ab58ca2f66f29cc75ef7ee19f87242d49ec20d7405558786d5",
+      "sha256": "c1fa2dc9bb17780804bda109b78d1647aba79d568a16d70503e218a4e6b00c2a",
       "tool": "make.py hunyuan-template",
-      "date": "2026-11-17",
-      "notes": [],
+      "date": "2027-01-01",
+      "notes": [
+        "40043 triangles, over the 10000 guideline (fine where the shape needs it)"
+      ],
       "facts": {
-        "bytes": 1350132,
+        "bytes": 2218988,
         "extensionsUsed": [
           "KHR_texture_basisu"
         ],
-        "triangles": 9520,
-        "vertices": 7368,
+        "triangles": 40043,
+        "vertices": 25608,
         "box": [
           [
             -0.0324,
@@ -94,7 +98,7 @@
             ],
             "levels": 11,
             "supercompression": "Zstandard",
-            "bytes": 946988
+            "bytes": 903216
           }
         ],
         "skinned": true,

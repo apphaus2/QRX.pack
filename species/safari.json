@@ -15,12 +15,12 @@
       },
       "model": "species/safari/african-elephant/mesh.glb",
       "size": [
-        3.448,
-        4.3627,
-        7.0025
+        3.4464,
+        4.3599,
+        7.0
       ],
-      "bytes": 1075432,
-      "triangles": 9547,
+      "bytes": 1267864,
+      "triangles": 39949,
       "clips": [
         "idle",
         "walk"
@@ -38,12 +38,12 @@
       },
       "model": "species/safari/american-bison/mesh.glb",
       "size": [
-        1.1144,
-        1.9639,
-        3.5003
+        1.1126,
+        1.9635,
+        3.5
       ],
-      "bytes": 1397376,
-      "triangles": 9469,
+      "bytes": 1631848,
+      "triangles": 39809,
       "clips": [
         "idle",
         "walk"
@@ -61,12 +61,12 @@
       },
       "model": "species/safari/andrewsarchus/mesh.glb",
       "size": [
-        0.9838,
-        2.3627,
-        5.0024
+        0.9839,
+        2.3616,
+        5.0
       ],
-      "bytes": 1242936,
-      "triangles": 9500,
+      "bytes": 1434456,
+      "triangles": 39982,
       "clips": [
         "idle",
         "walk"
@@ -88,8 +88,8 @@
         4.6,
         12.3
       ],
-      "bytes": 695320,
-      "triangles": 9500,
+      "bytes": 848496,
+      "triangles": 40000,
       "clips": [
         "idle",
         "walk"
@@ -111,8 +111,8 @@
         12.0,
         22.0
       ],
-      "bytes": 605316,
-      "triangles": 9500,
+      "bytes": 782636,
+      "triangles": 40000,
       "clips": [
         "idle",
         "walk"
@@ -131,12 +131,12 @@
       },
       "model": "species/safari/bull-elk/mesh.glb",
       "size": [
-        1.5202,
-        2.6004,
-        2.3696
+        1.5214,
+        2.6,
+        2.3686
       ],
-      "bytes": 1133900,
-      "triangles": 9502,
+      "bytes": 1430672,
+      "triangles": 39998,
       "clips": [
         "idle",
         "walk"
@@ -155,12 +155,12 @@
       },
       "model": "species/safari/caribou/mesh.glb",
       "size": [
-        1.4111,
-        2.1101,
-        2.2007
+        1.4106,
+        2.1103,
+        2.2
       ],
-      "bytes": 1001784,
-      "triangles": 9500,
+      "bytes": 1214020,
+      "triangles": 40008,
       "clips": [
         "idle",
         "walk"
@@ -179,12 +179,12 @@
       },
       "model": "species/safari/dromedary-camel/mesh.glb",
       "size": [
-        0.7504,
-        2.1582,
-        3.0008
+        0.75,
+        2.1588,
+        3.0
       ],
-      "bytes": 1083872,
-      "triangles": 9500,
+      "bytes": 1114044,
+      "triangles": 40080,
       "clips": [
         "idle",
         "walk"
@@ -202,12 +202,12 @@
       },
       "model": "species/safari/elephant-seal/mesh.glb",
       "size": [
-        1.899,
+        1.9007,
         1.5867,
-        5.0011
+        5.0
       ],
-      "bytes": 772536,
-      "triangles": 9482,
+      "bytes": 902340,
+      "triangles": 39954,
       "clips": [
         "idle",
         "walk"
@@ -225,12 +225,12 @@
       },
       "model": "species/safari/giant-atlas-moth/mesh.glb",
       "size": [
-        11.9986,
-        1.3849,
-        5.4211
+        12.0,
+        1.3851,
+        5.4202
       ],
-      "bytes": 1089488,
-      "triangles": 9500,
+      "bytes": 1184696,
+      "triangles": 40000,
       "clips": [
         "fly",
         "idle"
@@ -248,12 +248,12 @@
       },
       "model": "species/safari/giant-ground-sloth/mesh.glb",
       "size": [
-        5.7669,
-        5.4501,
-        5.9949
+        5.7737,
+        5.4561,
+        6.0
       ],
-      "bytes": 1343140,
-      "triangles": 9500,
+      "bytes": 1596456,
+      "triangles": 39578,
       "clips": [
         "idle",
         "walk"
@@ -275,8 +275,8 @@
         4.2,
         13.0
       ],
-      "bytes": 718380,
-      "triangles": 9500,
+      "bytes": 868924,
+      "triangles": 40000,
       "clips": [
         "idle",
         "walk"
@@ -294,12 +294,12 @@
       },
       "model": "species/safari/giraffe/mesh.glb",
       "size": [
-        1.0937,
-        5.5002,
-        4.0475
+        1.0934,
+        5.5,
+        4.0461
       ],
-      "bytes": 912500,
-      "triangles": 9500,
+      "bytes": 1111992,
+      "triangles": 40053,
       "clips": [
         "idle",
         "walk"
@@ -319,12 +319,12 @@
       },
       "model": "species/safari/grizzly-bear/mesh.glb",
       "size": [
-        0.9518,
-        2.5003,
-        1.2031
+        0.9521,
+        2.5,
+        1.2029
       ],
-      "bytes": 1199264,
-      "triangles": 9500,
+      "bytes": 1316920,
+      "triangles": 40000,
       "clips": [
         "idle",
         "walk"
@@ -346,8 +346,8 @@
         3.0,
         9.0
       ],
-      "bytes": 1105804,
-      "triangles": 9500,
+      "bytes": 1231816,
+      "triangles": 40000,
       "clips": [
         "idle",
         "walk"
@@ -370,8 +370,8 @@
         5.1,
         8.0
       ],
-      "bytes": 1101672,
-      "triangles": 9500,
+      "bytes": 1252148,
+      "triangles": 40000,
       "clips": [
         "idle",
         "walk"
@@ -389,12 +389,12 @@
       },
       "model": "species/safari/moa/mesh.glb",
       "size": [
-        1.4215,
-        3.5994,
-        3.1582
+        1.4226,
+        3.6,
+        3.1579
       ],
-      "bytes": 1439548,
-      "triangles": 9500,
+      "bytes": 1622104,
+      "triangles": 39800,
       "clips": [
         "idle",
         "walk"
@@ -415,11 +415,11 @@
       "model": "species/safari/moose/mesh.glb",
       "size": [
         2.0533,
-        2.6428,
-        3.1995
+        2.6408,
+        3.2
       ],
-      "bytes": 1046532,
-      "triangles": 9500,
+      "bytes": 1228476,
+      "triangles": 39952,
       "clips": [
         "idle",
         "walk"
@@ -436,12 +436,12 @@
       },
       "model": "species/safari/orca/mesh.glb",
       "size": [
-        2.5835,
-        3.8997,
-        8.0012
+        2.5832,
+        3.8996,
+        8.0
       ],
-      "bytes": 269136,
-      "triangles": 9500,
+      "bytes": 462156,
+      "triangles": 40000,
       "clips": [
         "idle",
         "swim"
@@ -461,12 +461,12 @@
       },
       "model": "species/safari/ostrich/mesh.glb",
       "size": [
-        1.127,
-        2.7002,
-        1.9946
+        1.1279,
+        2.7,
+        1.9966
       ],
-      "bytes": 1163356,
-      "triangles": 15584,
+      "bytes": 1561312,
+      "triangles": 64148,
       "clips": [
         "fly",
         "idle"
@@ -484,12 +484,12 @@
       },
       "model": "species/safari/paraceratherium/mesh.glb",
       "size": [
-        2.1395,
-        5.0989,
-        7.9991
+        2.1388,
+        5.0965,
+        8.0
       ],
-      "bytes": 1023228,
-      "triangles": 9507,
+      "bytes": 1227632,
+      "triangles": 39932,
       "clips": [
         "idle",
         "walk"
@@ -508,12 +508,12 @@
       },
       "model": "species/safari/polar-bear/mesh.glb",
       "size": [
-        0.8372,
-        1.2967,
-        2.8001
+        0.8366,
+        1.296,
+        2.8
       ],
-      "bytes": 940032,
-      "triangles": 9444,
+      "bytes": 1167756,
+      "triangles": 40047,
       "clips": [
         "idle",
         "walk"
@@ -531,12 +531,12 @@
       },
       "model": "species/safari/quetzalcoatlus/mesh.glb",
       "size": [
-        3.5824,
-        5.4994,
-        4.4038
+        3.5851,
+        5.5,
+        4.4035
       ],
-      "bytes": 831184,
-      "triangles": 9495,
+      "bytes": 960808,
+      "triangles": 40000,
       "clips": [
         "idle",
         "walk"
@@ -553,12 +553,12 @@
       },
       "model": "species/safari/skyreed-strider/mesh.glb",
       "size": [
-        1.4693,
-        8.1864,
-        10.0007
+        1.468,
+        8.1865,
+        10.0
       ],
-      "bytes": 720868,
-      "triangles": 9518,
+      "bytes": 907332,
+      "triangles": 40000,
       "clips": [
         "idle",
         "walk"
@@ -581,8 +581,8 @@
         4.5,
         8.3
       ],
-      "bytes": 1134076,
-      "triangles": 9555,
+      "bytes": 1224224,
+      "triangles": 40000,
       "clips": [
         "idle",
         "walk"
@@ -600,12 +600,12 @@
       },
       "model": "species/safari/terror-bird/mesh.glb",
       "size": [
-        0.8292,
-        2.3743,
-        2.5156
+        0.8253,
+        2.3742,
+        2.522
       ],
-      "bytes": 1265280,
-      "triangles": 15000,
+      "bytes": 1711368,
+      "triangles": 65494,
       "clips": [
         "fly",
         "idle"
@@ -624,12 +624,12 @@
       },
       "model": "species/safari/terror-crane/mesh.glb",
       "size": [
-        0.9785,
+        0.9812,
         3.6,
-        2.8541
+        2.8542
       ],
-      "bytes": 1221424,
-      "triangles": 13960,
+      "bytes": 1494748,
+      "triangles": 58536,
       "clips": [
         "fly",
         "idle"
@@ -653,8 +653,8 @@
         1.85,
         3.0
       ],
-      "bytes": 1068508,
-      "triangles": 9500,
+      "bytes": 1221176,
+      "triangles": 40000,
       "clips": [
         "idle",
         "walk"
@@ -672,12 +672,12 @@
       },
       "model": "species/safari/white-rhino/mesh.glb",
       "size": [
-        1.1531,
-        1.7708,
-        4.0008
+        1.1537,
+        1.7701,
+        4.0
       ],
-      "bytes": 1032996,
-      "triangles": 9488,
+      "bytes": 1309724,
+      "triangles": 39889,
       "clips": [
         "idle",
         "walk"
@@ -700,506 +700,8 @@
         3.1,
         5.0
       ],
-      "bytes": 1311244,
-      "triangles": 9525,
-      "clips": [
-        "idle",
-        "walk"
-      ]
-    },
-    {
-      "id": "baobab",
-      "name": "Baobab",
-      "class": "roadside",
-      "kind": "flora",
-      "description": "An ancient baobab, bottle trunk and a short twisted crown, on dry savanna.",
-      "biomes": {
-        "shrub": 25,
-        "meadow": 10,
-        "barren": 10
-      },
-      "model": "species/safari/baobab/mesh.glb",
-      "size": [
-        15.0,
-        22.0,
-        15.0
-      ],
-      "bytes": 1474652,
-      "triangles": 39910,
-      "clips": [
-        "idle"
-      ]
-    },
-    {
-      "id": "dragon-blood-tree",
-      "name": "Dragon's Blood Tree",
-      "class": "roadside",
-      "kind": "flora",
-      "description": "A dragon's blood tree, umbrella crown of stiff leaves, on rocky arid ground.",
-      "biomes": {
-        "shrub": 10,
-        "barren": 25
-      },
-      "model": "species/safari/dragon-blood-tree/mesh.glb",
-      "size": [
-        12.0,
-        10.0,
-        12.0
-      ],
-      "bytes": 980152,
-      "triangles": 25000,
-      "clips": [
-        "idle"
-      ]
-    },
-    {
-      "id": "giant-rhododendron",
-      "name": "Giant Rhododendron",
-      "class": "roadside",
-      "kind": "flora",
-      "description": "A tree rhododendron, dark leaves and magenta flowers, on a mountain slope.",
-      "biomes": {
-        "forest": 10,
-        "shrub": 25,
-        "meadow": 10
-      },
-      "model": "species/safari/giant-rhododendron/mesh.glb",
-      "size": [
-        16.0,
-        30.0,
-        16.0
-      ],
-      "bytes": 1564356,
-      "triangles": 31858,
-      "clips": [
-        "idle"
-      ]
-    },
-    {
-      "id": "giant-sequoia",
-      "name": "Giant Sequoia",
-      "class": "roadside",
-      "kind": "flora",
-      "description": "A giant sequoia, red trunk flaring at the base, crown high and narrow.",
-      "biomes": {
-        "forest": 25,
-        "meadow": 4
-      },
-      "model": "species/safari/giant-sequoia/mesh.glb",
-      "size": [
-        32.5,
-        83.8,
-        32.5
-      ],
-      "bytes": 1222028,
-      "triangles": 39958,
-      "clips": [
-        "idle"
-      ]
-    },
-    {
-      "id": "giant-tree-fern",
-      "name": "Giant Tree Fern",
-      "class": "roadside",
-      "kind": "flora",
-      "description": "A tall tree fern, shaggy trunk and a crown of bright fronds.",
-      "biomes": {
-        "forest": 25,
-        "meadow": 10
-      },
-      "model": "species/safari/giant-tree-fern/mesh.glb",
-      "size": [
-        10.0,
-        18.0,
-        10.0
-      ],
-      "bytes": 1518172,
-      "triangles": 25000,
-      "clips": [
-        "idle"
-      ]
-    },
-    {
-      "id": "lone-cypress",
-      "name": "Lone Cypress",
-      "class": "roadside",
-      "kind": "flora",
-      "description": "A windswept Monterey cypress leaning over a grassy clifftop.",
-      "biomes": {
-        "shrub": 25,
-        "barren": 10
-      },
-      "model": "species/safari/lone-cypress/mesh.glb",
-      "size": [
-        14.0,
-        12.0,
-        14.0
-      ],
-      "bytes": 1221140,
-      "triangles": 25000,
-      "clips": [
-        "idle"
-      ]
-    },
-    {
-      "id": "saguaro-giant",
-      "name": "Saguaro",
-      "class": "roadside",
-      "kind": "flora",
-      "description": "An ancient saguaro with three upcurved arms, on open desert gravel.",
-      "biomes": {
-        "shrub": 10,
-        "barren": 60
-      },
-      "model": "species/safari/saguaro-giant/mesh.glb",
-      "size": [
-        6.0,
-        15.0,
-        6.0
-      ],
-      "bytes": 1291428,
-      "triangles": 25000,
-      "clips": [
-        "idle"
-      ]
-    },
-    {
-      "id": "skyspire-bloom",
-      "name": "Skyspire Bloom",
-      "class": "roadside",
-      "kind": "flora",
-      "description": "A tower-tall pale stalk with a violet bell flower, on a flat salt plain.",
-      "biomes": {
-        "barren": 10
-      },
-      "model": "species/safari/skyspire-bloom/mesh.glb",
-      "size": [
-        12.0,
-        75.0,
-        12.0
-      ],
-      "bytes": 1505716,
-      "triangles": 39602,
-      "clips": [
-        "idle"
-      ]
-    },
-    {
-      "id": "umbrella-acacia",
-      "name": "Umbrella Acacia",
-      "class": "roadside",
-      "kind": "flora",
-      "description": "A huge umbrella thorn, flat green crown over golden savanna grass.",
-      "biomes": {
-        "shrub": 60,
-        "meadow": 25
-      },
-      "model": "species/safari/umbrella-acacia/mesh.glb",
-      "size": [
-        20.0,
-        8.0,
-        20.0
-      ],
-      "bytes": 1597460,
-      "triangles": 25000,
-      "clips": [
-        "idle"
-      ]
-    },
-    {
-      "id": "weeping-willow-giant",
-      "name": "Weeping Willow",
-      "class": "roadside",
-      "kind": "flora",
-      "description": "A colossal weeping willow, pale leaves hanging to a grassy riverbank.",
-      "biomes": {
-        "meadow": 10,
-        "farm": 10,
-        "town": 10,
-        "water": 4,
-        "wetland": 25
-      },
-      "model": "species/safari/weeping-willow-giant/mesh.glb",
-      "size": [
-        26.0,
-        22.0,
-        26.0
-      ],
-      "bytes": 1438216,
-      "triangles": 25000,
-      "clips": [
-        "idle"
-      ]
-    },
-    {
-      "id": "beam-crown",
-      "name": "Beam Crown",
-      "class": "mega",
-      "kind": "fauna",
-      "description": "A low heavy body and a few huge flat beams rising from the head.",
-      "biomes": {
-        "snow": 10,
-        "tundra": 60
-      },
-      "model": "species/safari/beam-crown/mesh.glb",
-      "size": [
-        90.0,
-        75.0,
-        50.0
-      ],
-      "bytes": 632760,
-      "triangles": 9462,
-      "clips": [
-        "idle",
-        "walk"
-      ]
-    },
-    {
-      "id": "dome-walker",
-      "name": "Dome Walker",
-      "class": "mega",
-      "kind": "fauna",
-      "description": "A wide hill of a shell on four thick legs.",
-      "biomes": {
-        "shrub": 60,
-        "barren": 4
-      },
-      "model": "species/safari/dome-walker/mesh.glb",
-      "size": [
-        100.0,
-        60.0,
-        90.0
-      ],
-      "bytes": 952032,
-      "triangles": 9500,
-      "clips": [
-        "idle",
-        "walk"
-      ]
-    },
-    {
-      "id": "dusk-hump",
-      "name": "Dusk Hump",
-      "class": "mega",
-      "kind": "fauna",
-      "description": "A pale long-haired quadruped with a high shoulder and a dark face.",
-      "biomes": {
-        "snow": 60,
-        "tundra": 10
-      },
-      "model": "species/safari/dusk-hump/mesh.glb",
-      "size": [
-        30.0,
-        80.0,
-        50.0
-      ],
-      "bytes": 1348012,
-      "triangles": 9500,
-      "clips": [
-        "idle",
-        "walk"
-      ]
-    },
-    {
-      "id": "eave-walker",
-      "name": "Eave Walker",
-      "class": "mega",
-      "kind": "fauna",
-      "description": "Four very long legs and a small body held above the roofs.",
-      "biomes": {
-        "town": 60
-      },
-      "model": "species/safari/eave-walker/mesh.glb",
-      "size": [
-        20.0,
-        80.0,
-        30.0
-      ],
-      "bytes": 375744,
-      "triangles": 9546,
-      "clips": [
-        "idle",
-        "walk"
-      ]
-    },
-    {
-      "id": "harvest-strider",
-      "name": "Harvest Strider",
-      "class": "mega",
-      "kind": "fauna",
-      "description": "A long-necked bird on legs taller than a barn.",
-      "biomes": {
-        "meadow": 10,
-        "farm": 60
-      },
-      "model": "species/safari/harvest-strider/mesh.glb",
-      "size": [
-        12.0,
-        70.0,
-        25.0
-      ],
-      "bytes": 832636,
-      "triangles": 9500,
-      "clips": [
-        "idle",
-        "walk"
-      ]
-    },
-    {
-      "id": "lantern-neck",
-      "name": "Lantern Neck",
-      "class": "mega",
-      "kind": "fauna",
-      "description": "A heavy body on the ground and a neck that rises almost straight up.",
-      "biomes": {
-        "meadow": 60,
-        "farm": 4
-      },
-      "model": "species/safari/lantern-neck/mesh.glb",
-      "size": [
-        18.0,
-        85.0,
-        40.0
-      ],
-      "bytes": 762084,
-      "triangles": 9500,
-      "clips": [
-        "idle",
-        "walk"
-      ]
-    },
-    {
-      "id": "mast-neck",
-      "name": "Mast Neck",
-      "class": "mega",
-      "kind": "fauna",
-      "description": "A long neck and a small head rising out of the sea.",
-      "biomes": {
-        "water": 60
-      },
-      "model": "species/safari/mast-neck/mesh.glb",
-      "size": [
-        15.0,
-        110.0,
-        40.0
-      ],
-      "bytes": 135776,
-      "triangles": 9500,
-      "clips": [
-        "idle",
-        "walk"
-      ]
-    },
-    {
-      "id": "needle-strider",
-      "name": "Needle Strider",
-      "class": "mega",
-      "kind": "fauna",
-      "description": "A narrow biped with one sail down its back, a blade on the skyline.",
-      "biomes": {
-        "shrub": 4,
-        "barren": 60
-      },
-      "model": "species/safari/needle-strider/mesh.glb",
-      "size": [
-        15.0,
-        120.0,
-        25.0
-      ],
-      "bytes": 648764,
-      "triangles": 9500,
-      "clips": [
-        "idle",
-        "walk"
-      ]
-    },
-    {
-      "id": "root-hall",
-      "name": "Root Hall",
-      "class": "mega",
-      "kind": "fauna",
-      "description": "Four huge root-like legs and a dark body above the canopy.",
-      "biomes": {
-        "wetland": 10,
-        "mangrove": 60
-      },
-      "model": "species/safari/root-hall/mesh.glb",
-      "size": [
-        40.0,
-        90.0,
-        50.0
-      ],
-      "bytes": 400812,
-      "triangles": 9500,
-      "clips": [
-        "idle",
-        "walk"
-      ]
-    },
-    {
-      "id": "shutter-bill",
-      "name": "Shutter Bill",
-      "class": "mega",
-      "kind": "fauna",
-      "description": "Tall legs, a spear bill, and two folded wings like shut doors.",
-      "biomes": {
-        "wetland": 60,
-        "mangrove": 10
-      },
-      "model": "species/safari/shutter-bill/mesh.glb",
-      "size": [
-        25.0,
-        70.0,
-        30.0
-      ],
-      "bytes": 1039600,
-      "triangles": 9500,
-      "clips": [
-        "idle",
-        "walk"
-      ]
-    },
-    {
-      "id": "slab-back",
-      "name": "Slab Back",
-      "class": "mega",
-      "kind": "fauna",
-      "description": "A heavy upright walker, three pale slabs on a dark back, seen over the roofs.",
-      "biomes": {
-        "town": 60,
-        "water": 10
-      },
-      "model": "species/safari/slab-back/mesh.glb",
-      "size": [
-        35.0,
-        110.0,
-        150.0
-      ],
-      "bytes": 763448,
-      "triangles": 9500,
-      "clips": [
-        "idle",
-        "walk"
-      ]
-    },
-    {
-      "id": "timber-colossus",
-      "name": "Timber Colossus",
-      "class": "mega",
-      "kind": "fauna",
-      "description": "Four pillar legs and a long low body, taller than the canopy.",
-      "biomes": {
-        "forest": 60,
-        "meadow": 4
-      },
-      "model": "species/safari/timber-colossus/mesh.glb",
-      "size": [
-        40.0,
-        100.0,
-        70.0
-      ],
-      "bytes": 1094992,
-      "triangles": 9500,
+      "bytes": 1591868,
+      "triangles": 39970,
       "clips": [
         "idle",
         "walk"

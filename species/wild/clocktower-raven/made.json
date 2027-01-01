@@ -2,38 +2,38 @@
   "files": {
     "mesh.glb": {
       "from": "mesh.glb",
-      "sha256": "ce52021c4b3537a14b232128fd4608fb0f5df3f4a552f7430cdaa92d2eb18a17",
+      "sha256": "b1061202509445e761b16a25e3f96f2eb9803f144faa3774d9751a76b5fc154f",
       "tool": "make.py hunyuan-template",
-      "date": "2026-11-17",
+      "date": "2027-01-01",
       "notes": [
-        "11904 triangles, over the 10000 guideline (fine where the shape needs it)"
+        "51038 triangles, over the 10000 guideline (fine where the shape needs it)"
       ],
       "facts": {
-        "bytes": 1049960,
+        "bytes": 1272076,
         "extensionsUsed": [
           "KHR_mesh_quantization",
           "EXT_meshopt_compression",
           "KHR_texture_transform",
           "KHR_texture_basisu"
         ],
-        "triangles": 11904,
-        "vertices": 12206,
+        "triangles": 51038,
+        "vertices": 39309,
         "box": [
           [
-            -0.0398,
-            -0.0785,
+            -0.0403,
+            -0.0786,
             -0.11
           ],
           [
-            0.0398,
-            0.0785,
+            0.0403,
+            0.0786,
             0.11
           ]
         ],
         "size": [
-          0.0797,
-          0.157,
-          0.2201
+          0.0806,
+          0.1572,
+          0.22
         ],
         "textures": [
           {
@@ -44,7 +44,7 @@
             ],
             "levels": 11,
             "supercompression": "Zstandard",
-            "bytes": 837796
+            "bytes": 745692
           }
         ],
         "skinned": true,
@@ -62,35 +62,35 @@
     },
     "mesh.quest.glb": {
       "from": "mesh.quest.glb",
-      "sha256": "fb8f2017178e2ca49581ec41e2654879e8e85eac8affc6f946f18b8dce88c2f5",
+      "sha256": "45858adb562a1a38540cf8f790dd5984955901426af4366657b8aab51705e05f",
       "tool": "make.py hunyuan-template",
-      "date": "2026-11-17",
+      "date": "2027-01-01",
       "notes": [
-        "11904 triangles, over the 10000 guideline (fine where the shape needs it)"
+        "51038 triangles, over the 10000 guideline (fine where the shape needs it)"
       ],
       "facts": {
-        "bytes": 1474164,
+        "bytes": 2701084,
         "extensionsUsed": [
           "KHR_texture_basisu"
         ],
-        "triangles": 11904,
-        "vertices": 12206,
+        "triangles": 51038,
+        "vertices": 39309,
         "box": [
           [
-            -0.0398,
-            -0.0785,
+            -0.0403,
+            -0.0786,
             -0.11
           ],
           [
-            0.0398,
-            0.0785,
+            0.0403,
+            0.0786,
             0.11
           ]
         ],
         "size": [
-          0.0797,
-          0.157,
-          0.2201
+          0.0806,
+          0.1572,
+          0.22
         ],
         "textures": [
           {
@@ -101,7 +101,7 @@
             ],
             "levels": 11,
             "supercompression": "Zstandard",
-            "bytes": 837796
+            "bytes": 745692
           }
         ],
         "skinned": true,

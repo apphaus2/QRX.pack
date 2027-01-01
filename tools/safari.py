@@ -30,8 +30,8 @@ ROOT = os.path.dirname(HERE)
 PACK = "https://qrx-pack.apphaus.us/"
 INDEX = os.path.join(ROOT, "species", "safari.json")
 SIGHTINGS = os.path.join(ROOT, "species", "safari")
-# The preview page lives beside the creatures. It is not a sighting.
-SKIP = {"preview"}
+# The preview page and the archived meshes live beside the creatures. They are not sightings.
+SKIP = {"preview", "legacy"}
 KEYS = {"id", "name", "description", "biomes", "class", "kind", "size"}
 CLASSES = ("roadside", "mega")
 KINDS = ("fauna", "flora")

@@ -2,22 +2,22 @@
   "files": {
     "mesh.glb": {
       "from": "mesh.glb",
-      "sha256": "22463a33f95e538716455f5aec71a5006196dd02447a4bae6a67964a2b322e39",
+      "sha256": "cfa2bf453f5898e4b992da2ff5f83b4c7b3c394102f288d92fe727a8dbed5b25",
       "tool": "make.py hunyuan-template",
-      "date": "2026-11-17",
+      "date": "2027-01-01",
       "notes": [
-        "10836 triangles, over the 10000 guideline (fine where the shape needs it)"
+        "46436 triangles, over the 10000 guideline (fine where the shape needs it)"
       ],
       "facts": {
-        "bytes": 1028656,
+        "bytes": 1121404,
         "extensionsUsed": [
           "KHR_mesh_quantization",
           "EXT_meshopt_compression",
           "KHR_texture_transform",
           "KHR_texture_basisu"
         ],
-        "triangles": 10836,
-        "vertices": 8358,
+        "triangles": 46436,
+        "vertices": 29410,
         "box": [
           [
             -0.0342,
@@ -44,7 +44,7 @@
             ],
             "levels": 11,
             "supercompression": "Zstandard",
-            "bytes": 887626
+            "bytes": 736088
           }
         ],
         "skinned": true,
@@ -59,19 +59,19 @@
     },
     "mesh.quest.glb": {
       "from": "mesh.quest.glb",
-      "sha256": "d19c6ee1b9270b9731843d7411cb38018fd666c754b8431f1c4a9718d4770b2a",
+      "sha256": "8e6a215310e9b30363c276410046a833c99c80074107b78daf3c322d30d2c580",
       "tool": "make.py hunyuan-template",
-      "date": "2026-11-17",
+      "date": "2027-01-01",
       "notes": [
-        "10836 triangles, over the 10000 guideline (fine where the shape needs it)"
+        "46436 triangles, over the 10000 guideline (fine where the shape needs it)"
       ],
       "facts": {
-        "bytes": 1329840,
+        "bytes": 2233868,
         "extensionsUsed": [
           "KHR_texture_basisu"
         ],
-        "triangles": 10836,
-        "vertices": 8358,
+        "triangles": 46436,
+        "vertices": 29410,
         "box": [
           [
             -0.0342,
@@ -98,7 +98,7 @@
             ],
             "levels": 11,
             "supercompression": "Zstandard",
-            "bytes": 887626
+            "bytes": 736088
           }
         ],
         "skinned": true,
