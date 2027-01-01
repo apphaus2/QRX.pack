@@ -1,5 +1,5 @@
 """A small glTF 2.0 binary writer and reader (standard library only), after `Model` in QRX.pack's
-scripts/habitats.py.
+tools/habitats.py.
 
 The writer makes what JsonScene's loaders take: named nodes of plain coloured primitives (positions, normals,
 16-bit indices), and clips of rotation, translation and scale keys with LINEAR interpolation. Everything is

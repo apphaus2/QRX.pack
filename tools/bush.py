@@ -4,7 +4,7 @@ A brown stem and a crown of leafy spheres in three greens, with two animation cl
 "sway", a slow lean from side to side for idling, and "shake", a fast quiver with a bounce and a
 little hop for singing. Metres; the bush is about 0.4 m tall.
 
-    python3 scripts/bush.py <out>    ->   <out>/models/bush.glb
+    python3 tools/bush.py <out>    ->   <out>/models/bush.glb
 """
 import json, math, random, struct, sys
 
@@ -183,7 +183,7 @@ BUSH, CROWN, STEMNODE = 0, 1, 2
 animations = [clip("sway", sway_t, sway_rot, sway_scale), clip("shake", shake_t, shake_rot, shake_scale, shake_pos)]
 
 gltf = {
-    "asset": {"version": "2.0", "generator": "QRX.pack scripts/bush.py", "copyright": "CC0 1.0, made for QRX"},
+    "asset": {"version": "2.0", "generator": "QRX.pack tools/bush.py", "copyright": "CC0 1.0, made for QRX"},
     "scene": 0,
     "scenes": [{"name": "bush", "nodes": [BUSH]}],
     "nodes": [

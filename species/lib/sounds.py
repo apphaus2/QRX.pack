@@ -1,5 +1,5 @@
 """The creatures' voices: short synthesized sounds written as WAV files (standard library only, nothing sampled),
-after the yip and the song in QRX.pack's scripts/assets.py.
+after the yip and the song in QRX.pack's tools/assets.py.
 
 A voice (sounds.json) gives a sound for each meaning (`call`, `content`, `alarm`, `curious`), each a `kind` from
 KINDS below with a `pitch` and a `length` (multipliers) and a `gain`. A kind is a few tones and puffs of noise in a

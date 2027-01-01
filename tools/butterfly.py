@@ -5,7 +5,7 @@ forewing in orange and a hindwing in amber with an eyespot. Two clips turn the w
 body's axis: "fly", six fast flaps a second with a little bob, and "idle", a slow pump with the wings
 held up, for resting. Metres, +Y up, the head along +Z; the wingspan is about 15 cm.
 
-    python3 scripts/butterfly.py <out>    ->   <out>/models/butterfly.glb
+    python3 tools/butterfly.py <out>    ->   <out>/models/butterfly.glb
 """
 import json, math, struct, sys
 
@@ -223,7 +223,7 @@ def clip(name, times, rotations, translations=None):
 animations = [clip("fly", fly_t, fly_rot, fly_pos), clip("idle", idle_t, idle_rot)]
 
 gltf = {
-    "asset": {"version": "2.0", "generator": "QRX.pack scripts/butterfly.py", "copyright": "CC0 1.0, made for QRX"},
+    "asset": {"version": "2.0", "generator": "QRX.pack tools/butterfly.py", "copyright": "CC0 1.0, made for QRX"},
     "scene": 0,
     "scenes": [{"name": "butterfly", "nodes": [ROOT]}],
     "nodes": [{"name": name, "mesh": i, "translation": list(NODE_POSITIONS[name])} for i, name in enumerate(NODE_NAMES)]

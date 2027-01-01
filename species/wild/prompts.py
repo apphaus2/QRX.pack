@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Writes species/art/<id>/prompt.txt: what the image agent is asked to render for each creature, in TerraLib's
+"""Writes species/wild/<id>/prompt.txt: what the image agent is asked to render for each creature, in TerraLib's
 manner (its IMAGING.md, sections 3 and 6): the animal in its home habitat, small in the frame, side-on at eye level,
 clearly apart from what is behind it, no people, no text, no other animals.
 
-    python3 species/art/prompts.py            write the prompts that are missing
-    python3 species/art/prompts.py --check    exit 1 if a creature listed below has no prompt.txt
+    python3 species/wild/prompts.py            write the prompts that are missing
+    python3 species/wild/prompts.py --check    exit 1 if a creature listed below has no prompt.txt
 
 A prompt is the record of how its image was made, so this never overwrites one: once an image has been made from a
 prompt, that prompt is kept as it is. To change a prompt before anything was rendered from it, delete prompt.txt and

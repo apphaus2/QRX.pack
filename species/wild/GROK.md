@@ -55,5 +55,5 @@ After the block, send the creature's brief, for example:
 
 ```text
 Creature brief: street-terrier
-<paste species/art/street-terrier/prompt.md here>
+<paste species/wild/street-terrier/prompt.md here>
 ```

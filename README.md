@@ -55,7 +55,7 @@ glyphs/bodies/   actor bodies: a model URL, scale, animation clips, sockets
 glyphs/minds/    actor minds: persona, senses, canned replies, token budget
 habitats/        the TV's three habitats (tank, terrarium, aviary): self-contained scenes the TV apps bundle
 images/, sounds/ media the documents use by URL
-models/          our own glTF models (CC0), written by the scripts
+models/          our own glTF models (CC0), written by the tools
 species/         the creatures found out in the world, with no code: one small definition per species, the pipeline
                  that builds them (`python3 species/build.py`), and what it builds (creatures/, models/, sounds/, index.json).
                  105 species on the 11 ESA WorldCover land-cover classes, five rarities; see species/README.md.
@@ -64,13 +64,15 @@ soundscapes/     the sound of each of the 11 land-cover classes: a day and a nig
                  and short cues to scatter over them, synthesized by `python3 -I soundscapes/build.py` from one
                  recipe per biome; index.json is the catalog; see soundscapes/README.md.
                  Listen: https://qrx-pack.apphaus.us/soundscapes/preview/
-scripts/         assets.py makes the test card and the sounds; bush.py, butterfly.py, pet.py, fish.py, tank.py, habitats.py,
-                 lizard.py and plants.py the models (the bush, the butterfly, the pet's bowl and bed, the reef fish and the
-                 trout, the aquarium's tank, the three habitats' scenery, the lizard, and the wild food's seven plants,
-                 `models/plant-<kind>.glb`: berry bush, seed grass, mushrooms, nectar flower, pond weed, acorns, lichen, at
-                 real size with a "sway" clip; lizard.py and plants.py build with habitats.py's helpers):
-                 `python3 scripts/bush.py .`, `python3 scripts/habitats.py .`, `python3 scripts/lizard.py .`,
-                 `python3 scripts/plants.py .` (`--check` reads the plants back and checks them)
+tools/          the generators. assets.py makes the test card and the sounds. bush.py, butterfly.py, pet.py,
+                 fish.py, tank.py, habitats.py, lizard.py and plants.py make the models (the bush, the butterfly, the
+                 pet's bowl and bed, the reef fish and the trout, the aquarium's tank, the three habitats' scenery, the
+                 lizard, and the wild food's seven plants, `models/plant-<kind>.glb`: berry bush, seed grass, mushrooms,
+                 nectar flower, pond weed, acorns, lichen, at real size with a "sway" clip). lizard.py and plants.py
+                 build with habitats.py's helpers. safari.py writes species/safari.json from species/safari/<id>/safari.json.
+                 `python3 tools/bush.py .`, `python3 tools/habitats.py .`, `python3 tools/lizard.py .`,
+                 `python3 tools/plants.py .` (`--check` reads the plants back and checks them),
+                 `python3 tools/safari.py` (`--check` checks the safari index and writes nothing)
 ```
 
 A *species* is a creature that is found by where the player stands, not by a printed code. Each is an ordinary

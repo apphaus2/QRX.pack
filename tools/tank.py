@@ -7,7 +7,7 @@ box tinted and translucent up to the water line, with a clear rim above it. The 
 "idle" clip that sways them. Metres, +Y up, the origin at the middle of the base: the fish swim in
 y 0.08 to 0.52, x +-0.52, z +-0.18 (the scene's bounds).
 
-    python3 scripts/tank.py <out>    ->   <out>/models/tank.glb
+    python3 tools/tank.py <out>    ->   <out>/models/tank.glb
 """
 import json, math, random, struct, sys
 
@@ -196,7 +196,7 @@ for node, name in enumerate(NODE_NAMES):
     channels.append({"sampler": len(samplers) - 1, "target": {"node": node, "path": "rotation"}})
 
 gltf = {
-    "asset": {"version": "2.0", "generator": "QRX.pack scripts/tank.py", "copyright": "CC0 1.0, made for QRX"},
+    "asset": {"version": "2.0", "generator": "QRX.pack tools/tank.py", "copyright": "CC0 1.0, made for QRX"},
     "scene": 0,
     "scenes": [{"name": "tank", "nodes": [len(NODE_NAMES)]}],
     "nodes": [{"name": name, "mesh": i, "translation": list(positions[name])} for i, name in enumerate(NODE_NAMES)]

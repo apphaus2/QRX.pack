@@ -76,7 +76,9 @@ sounds/<voice>-<meaning>.wav   built: the sounds
 index.json               built: the catalog
 ROSTER.md                built: every species by biome, with its chance there
 names.json               built: every name of the pack and how a recogniser in another language may write it
-preview/index.html       every model in a browser
+wild/                    the wild creatures' pictures and meshes, and wild/preview/
+safari/                  the safari sightings, and safari/preview/
+cemetery/                the cemetery wanderers, and cemetery/preview/
 ```
 
 `creatures/`, `models/`, `sounds/`, `index.json`, `ROSTER.md` and `names.json` are written by `build.py` and checked in. Do not edit them:
@@ -672,7 +674,7 @@ species for it covering every rarity. No code changes.
 ## The preview
 
 ```
-cd species && python3 -m http.server 8000      # then open http://localhost:8000/preview/
+cd species && python3 -m http.server 8000      # then open http://localhost:8000/wild/preview/
 ```
 
 One page, grouped by biome, filtered by biome, habitat and rarity (a developer's page: it shows the tricks, which

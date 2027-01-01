@@ -8,7 +8,7 @@ nodes, so the clips can move them: "swim" sways the body and beats the tail quic
 with the pectoral fins paddling. Metres, +Y up, the head along +Z (heading 0 faces +Z in JsonScene), the
 origin at mid-body, which is what an air actor's position is.
 
-    python3 scripts/fish.py <out>    ->   <out>/models/fish.glb, fish-blue.glb, trout.glb
+    python3 tools/fish.py <out>    ->   <out>/models/fish.glb, fish-blue.glb, trout.glb
 """
 import json, math, random, struct, sys
 
@@ -304,7 +304,7 @@ def write(species, path):
 
     animations = [clip("swim", species["swim"]), clip("idle", species["idle"])]
     gltf = {
-        "asset": {"version": "2.0", "generator": "QRX.pack scripts/fish.py", "copyright": "CC0 1.0, made for QRX"},
+        "asset": {"version": "2.0", "generator": "QRX.pack tools/fish.py", "copyright": "CC0 1.0, made for QRX"},
         "scene": 0,
         "scenes": [{"name": species["name"].lower(), "nodes": [len(NODE_NAMES)]}],
         "nodes": [{"name": name, "mesh": i, "translation": list(species["positions"][name])} for i, name in enumerate(NODE_NAMES)]

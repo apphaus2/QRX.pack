@@ -1,4 +1,4 @@
-"""Shapes for the archetypes (standard library only), after QRX.pack's scripts/habitats.py and fish.py.
+"""Shapes for the archetypes (standard library only), after QRX.pack's tools/habitats.py and fish.py.
 
 A *part* is (positions, normals, triangles): lists of 3-tuples in metres, +Y up, the creature's head along +Z
 and its left along +X. Every helper returns a part whose triangles are wound to agree with its normals, so a

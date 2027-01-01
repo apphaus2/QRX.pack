@@ -6,11 +6,11 @@
 <title>QRay creature gallery</title>
 <!--
   Every creature, large, turning and walking, for reviewing them: mark each one Keep or Redo, write a note, and
-  copy the marks out as text. Serve the species folder and open /preview/gallery.html:
+  copy the marks out as text. Serve the species folder and open /wild/preview/gallery.html:
 
-      cd species && python3 -m http.server 8000        then http://localhost:8000/preview/gallery.html
+      cd species && python3 -m http.server 8000        then http://localhost:8000/wild/preview/gallery.html
 
-  It reads ../index.json when it loads (and again on Reload), so it needs no change when models are rebuilt.
+  It reads ../../index.json when it loads (and again on Reload), so it needs no change when models are rebuilt.
   The species that were in the pack at the pin b8ee7fc (the first 77) are listed below as ORIGINAL; any other
   species in index.json is shown as new. Marks are kept in this browser only (localStorage); "Copy marks" is the
   way to hand them to someone. three.js comes from jsDelivr, pinned.
@@ -243,7 +243,7 @@ let running = 0;
 function enqueue(job) { queue.push(job); pump(); }
 function pump() { while (running < 4 && queue.length) { running++; queue.shift()().then(() => { running--; pump(); }); } }
 function report() { status.textContent = `${loaded} of ${views.length} models loaded` + (failed ? `, ${failed} failed` : ""); }
-const url = path => `../${path}?v=${stamp}`;      // a fresh copy after every reload, never the browser's cached one
+const url = path => `../../${path}?v=${stamp}`;      // a fresh copy after every reload, never the browser's cached one
 
 // Hi-res off: the art animals' simpler models (models/<id>.low.glb), as the apps show them with "Hi-res creatures" off.
 let lowRes = false;
@@ -461,10 +461,10 @@ async function start() {
   stamp = Date.now();
   status.textContent = "reading index.json";
   try {
-    const answer = await fetch("../index.json?v=" + stamp, { cache: "no-store" });
+    const answer = await fetch("../../index.json?v=" + stamp, { cache: "no-store" });
     if (!answer.ok) throw new Error(answer.status);
     index = await answer.json();
-  } catch (error) { status.textContent = "could not read ../index.json (" + error.message + ")"; return; }
+  } catch (error) { status.textContent = "could not read ../../index.json (" + error.message + ")"; return; }
   layout();
   tally();
 }

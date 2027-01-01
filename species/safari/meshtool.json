@@ -1,5 +1,5 @@
 {
-  "_": "MeshTool project for the safari creatures in this folder. Pass --project species/safari (the default project is species/art). Class and kind are in each safari.json, not in this file. Each creature is real size (the longest side in its prompt.md). Flora use the plant shape: a trunk and a crown, an idle sway, no walk.",
+  "_": "MeshTool project for the safari creatures in this folder. Pass --project species/safari (the default project is species/wild). Class and kind are in each safari.json, not in this file. Each creature is real size (the longest side in its prompt.md). Flora use the plant shape: a trunk and a crown, an idle sway, no walk.",
   "archetype": "safari",
   "creatures": {
     "african-elephant": "quadruped",

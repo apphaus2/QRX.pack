@@ -1,5 +1,6 @@
 .DS_Store
-species/art/*/work/
+species/wild/*/work/
+species/cemetery/*/work/
 species/safari/*/work/
 __pycache__/
 bundles/dist/

@@ -7,13 +7,13 @@ so the clips can move them: "walk" swings the legs in diagonal pairs while the b
 side to side, "idle" breathes with a slow curl of the tail. Metres, +Y up, the head along +Z (heading 0 faces
 +Z in JsonScene), the origin on the ground under the middle of the body. About 27 cm from nose to tail.
 
-    python3 scripts/lizard.py <out>    ->   <out>/models/lizard.glb
+    python3 tools/lizard.py <out>    ->   <out>/models/lizard.glb
 """
 import math, sys
 from habitats import Model, Primitive, ellipsoid, tube, quat, X, Y
 
 out = sys.argv[1]
-m = Model("Lizard", "QRX.pack scripts/lizard.py")
+m = Model("Lizard", "QRX.pack tools/lizard.py")
 skin = m.material("skin", (0.5, 0.76, 0.24), roughness=0.6)
 spot = m.material("spot", (0.16, 0.42, 0.2), roughness=0.6)
 toe = m.material("toe", (0.66, 0.82, 0.36), roughness=0.6)

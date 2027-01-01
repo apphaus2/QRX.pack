@@ -61,7 +61,7 @@ clocktower-raven's cutout had grey stone between its legs cleared; boreal-emeral
 behind them, were lightened in its cutout. tilehop is the one `biped`; seal-pup moves as a
 turtle with its own hide (a curl); mudskipper is a fish that walks on its side fins (the fish clips' walk).
 
-**Gallery.** `species/preview/gallery.html` shows every model turning and walking; serve `species/` locally
+**Gallery.** `species/wild/preview/gallery.html` shows every model turning and walking; serve `species/` locally
 (`python -m http.server 8735 -d species`) to look before a push.
 
 <!-- table: written by intake.py --table -->

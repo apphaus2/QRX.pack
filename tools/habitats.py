@@ -12,9 +12,9 @@ Plants are their own nodes with one "idle" clip that sways them. Metres, +Y up, 
 The origin, the extents and the sway clip are what habitats/*.json already assumes, so creatures keep the same
 places to swim, stand and perch.
 
-    python3 scripts/habitats.py <out>    ->   <out>/models/habitat-tank.glb, habitat-terrarium.glb, habitat-aviary.glb
+    python3 tools/habitats.py <out>    ->   <out>/models/habitat-tank.glb, habitat-terrarium.glb, habitat-aviary.glb
 
-`Model` and the shape helpers are also what scripts/lizard.py and scripts/plants.py build with. Their calls
+`Model` and the shape helpers are also what tools/lizard.py and tools/plants.py build with. Their calls
 pass no texture coordinates, and a part without them is unchanged.
 """
 import json, math, random, struct, sys, zlib
@@ -613,7 +613,7 @@ SWIM = (-0.72, 0.72, -0.45, 0.10)
 
 def tank(out):
     print("tank: painting")
-    m, rng = Model("HabitatTank", "QRX.pack scripts/habitats.py"), random.Random(11)
+    m, rng = Model("HabitatTank", "QRX.pack tools/habitats.py"), random.Random(11)
     # Eleven pebbles were scattered before the weeds were shaped. Scatter them the same way and the weeds match.
     spots = [(rng.uniform(-1.3, 1.3), rng.uniform(-0.6, 0.0)) for _ in range(11)]
 
@@ -676,7 +676,7 @@ def tank(out):
 
 def terrarium(out):
     print("terrarium: painting")
-    m, rng = Model("HabitatTerrarium", "QRX.pack scripts/habitats.py"), random.Random(23)
+    m, rng = Model("HabitatTerrarium", "QRX.pack tools/habitats.py"), random.Random(23)
 
     def floor(x, z):
         ridge = 0.16 * smooth((-0.9 - z) / 0.3) * (0.65 + 0.35 * math.sin(2.1 * x + 0.5) + 0.12 * math.sin(6.3 * x))
@@ -761,7 +761,7 @@ def _foliage(model, name, material, rng, spots, origin, rotations, degrees, phas
 
 def aviary(out):
     print("aviary: painting")
-    m, rng = Model("HabitatAviary", "QRX.pack scripts/habitats.py"), random.Random(31)
+    m, rng = Model("HabitatAviary", "QRX.pack tools/habitats.py"), random.Random(31)
 
     def floor(x, z):
         return 0.03 * math.sin(1.3 * x + 0.7) + 0.015 * math.sin(3.7 * x - 1.9 * z) + 0.05 * smooth((-0.6 - z) / 0.4)

@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QRay species preview</title>
 <!--
-  Every generated model, by biome, playing its clip. Serve the species folder and open /preview/:
+  Every generated model, by biome, playing its clip. Serve the species folder and open /wild/preview/:
 
-      cd species && python3 -m http.server 8000        then http://localhost:8000/preview/
+      cd species && python3 -m http.server 8000        then http://localhost:8000/wild/preview/
 
-  It reads ../index.json and loads ../models/*.glb by relative path. three.js comes from jsDelivr, pinned.
+  It reads ../../index.json and loads ../../models/*.glb by relative path. three.js comes from jsDelivr, pinned.
 -->
 <style>
   :root { --ink: #1c2330; --soft: #5b6676; --line: #dfe4ea; --page: #f4f6f8; --card: #ffffff; }
@@ -85,7 +85,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { KTX2Loader } from "three/addons/loaders/KTX2Loader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 
-const index = await (await fetch("../index.json")).json();
+const index = await (await fetch("../../index.json")).json();
 const species = Object.fromEntries(index.species.map(s => [s.id, s]));
 const rarity = Object.fromEntries(index.rarities.map(r => [r.id, r]));
 const habitat = Object.fromEntries(index.habitats.map(h => [h.id, h]));
@@ -218,7 +218,7 @@ function loadModel(view, s, file, then) {
     let timer;
     const wait = () => { clearTimeout(timer); timer = setTimeout(() => finish(null, new Error("timed out"), true), MODEL_TIMEOUT); };
     wait();
-    loader.load("../" + file, gltf => finish(gltf), event => {
+    loader.load("../../" + file, gltf => finish(gltf), event => {
       wait();
       const total = event.total || expected;
       // The file is in at 90%; the last tenth is decoding it.
@@ -251,7 +251,7 @@ function makeView(element, s) {
 
 // A trick's clip, once; its sound with it. A behaviour trick (coming over, staying) has nothing to play here.
 function trick(view, s, id, sound) {
-  if (sound && s.sounds[sound]) new Audio("../" + s.sounds[sound]).play().catch(() => {});
+  if (sound && s.sounds[sound]) new Audio("../../" + s.sounds[sound]).play().catch(() => {});
   const action = view.actions[id];
   if (!action) return;
   for (const other of Object.values(view.actions)) other.stop();
@@ -273,11 +273,11 @@ async function tricks(element, view, s) {
   for (const meaning of Object.keys(s.sounds)) {
     const button = document.createElement("button");
     button.textContent = "\u266a " + meaning;
-    button.onclick = () => new Audio("../" + s.sounds[meaning]).play().catch(() => {});
+    button.onclick = () => new Audio("../../" + s.sounds[meaning]).play().catch(() => {});
     voice.appendChild(button);
   }
   try {
-    const doc = await queued("../" + s.document), actor = doc.actors[0];
+    const doc = await queued("../../" + s.document), actor = doc.actors[0];
     for (const t of doc._ui.tricks) {
       const steps = actor.on[t.id] || [], clip = actor.body.animations[t.id], sound = (steps.find(step => step.sound) || {}).sound;
       const button = document.createElement("button");

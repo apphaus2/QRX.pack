@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Writes species/safari.json from the safari.json beside each safari creature.
 
-    python3 safari/build.py           write species/safari.json
-    python3 safari/build.py --check   validate the definitions and the index; write nothing; exit 1 on a fault
+    python3 tools/safari.py           write species/safari.json
+    python3 tools/safari.py --check   validate the definitions and the index; write nothing; exit 1 on a fault
 
 A sighting's land is its own safari.json (name, the card line, class, kind, and a biome weight for each
 place it can stand). That file is the definition, the same role as species/definitions/<biome>/<id>.json.
@@ -246,11 +246,11 @@ class Build:
 
     def check_saved(self, fresh):
         if not os.path.isfile(INDEX):
-            self.fault("species/safari.json", "missing; run safari/build.py")
+            self.fault("species/safari.json", "missing; run tools/safari.py")
             return
         blob = open(INDEX, "rb").read()
         if blob != fresh:
-            self.fault("species/safari.json", "stale; run safari/build.py")
+            self.fault("species/safari.json", "stale; run tools/safari.py")
         try:
             saved = json.loads(blob.decode("utf-8"))
         except ValueError as error:
@@ -284,7 +284,7 @@ def main():
     try:
         build = Build()
     except (OSError, ValueError) as error:
-        print("safari/build.py: %s" % error, file=sys.stderr)
+        print("tools/safari.py: %s" % error, file=sys.stderr)
         return 1
     fresh = dump(build.index())
     if not args.check and not build.faults:

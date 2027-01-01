@@ -9,8 +9,8 @@ and a berry bush (a small bush hung with red berries; `bush.glb`, the singing bu
 has one clip, "sway": a slow lean for the soft ones, a near-still one for the acorns and the rock. Metres, +Y
 up, the origin on the ground under the plant's middle, nothing below the ground.
 
-    python3 scripts/plants.py <out>            ->   <out>/models/plant-<kind>.glb, seven files
-    python3 scripts/plants.py <out> --check    reads the seven back and checks them
+    python3 tools/plants.py <out>            ->   <out>/models/plant-<kind>.glb, seven files
+    python3 tools/plants.py <out> --check    reads the seven back and checks them
 """
 import json, math, random, struct, sys
 from habitats import Model, Primitive, ellipsoid, blade, tube, quat, norm, cross, sub, X, Y, Z
@@ -133,7 +133,7 @@ def lean(dz, dx=0.0):
 
 def berry_bush(out):
     """A small round bush, about 0.3 m, with red berries in clusters over its crown."""
-    m, rng = Plant("PlantBerryBush", "QRX.pack scripts/plants.py"), random.Random(3)
+    m, rng = Plant("PlantBerryBush", "QRX.pack tools/plants.py"), random.Random(3)
     dark, mid, light = m.material("leaf-dark", (0.20, 0.42, 0.16)), m.material("leaf", (0.30, 0.54, 0.20)), m.material("leaf-light", (0.46, 0.66, 0.26))
     stem_m = m.material("stem", (0.36, 0.23, 0.11))
     berry, berry_dark = m.material("berry", COLOR["berry-bush"], roughness=0.35), m.material("berry-dark", (0.55, 0.04, 0.12), roughness=0.35)
@@ -175,7 +175,7 @@ def berry_bush(out):
 
 def seed_grass(out):
     """A tuft of grass, about 0.3 m, with five taller stalks ending in golden seed heads."""
-    m, rng = Plant("PlantSeedGrass", "QRX.pack scripts/plants.py"), random.Random(5)
+    m, rng = Plant("PlantSeedGrass", "QRX.pack tools/plants.py"), random.Random(5)
     green = m.material("blade", (0.46, 0.58, 0.22), double=True)
     dry = m.material("blade-dry", (0.66, 0.63, 0.34), double=True)
     stalk_m = m.material("stalk", (0.60, 0.56, 0.28))
@@ -213,7 +213,7 @@ def seed_grass(out):
 
 def mushrooms(out):
     """Three brown-capped mushrooms, 5 to 13 cm, on a patch of dark soil."""
-    m, rng = Plant("PlantMushrooms", "QRX.pack scripts/plants.py"), random.Random(7)
+    m, rng = Plant("PlantMushrooms", "QRX.pack tools/plants.py"), random.Random(7)
     soil = m.material("soil", (0.27, 0.21, 0.15), double=True)
     stem_m = m.material("stem", (0.90, 0.86, 0.76), roughness=0.8)
     cap = m.material("cap", COLOR["mushrooms"], roughness=0.6)
@@ -243,7 +243,7 @@ def mushrooms(out):
 
 def nectar_flower(out):
     """A pink flower with a yellow heart on a 0.3 m stem with two leaves."""
-    m = Plant("PlantNectarFlower", "QRX.pack scripts/plants.py")
+    m = Plant("PlantNectarFlower", "QRX.pack tools/plants.py")
     stem_m = m.material("stem", (0.30, 0.55, 0.22))
     leaf_m = m.material("leaf", (0.36, 0.62, 0.26), double=True)
     petal = m.material("petal", COLOR["nectar-flower"], roughness=0.6)
@@ -287,7 +287,7 @@ def nectar_flower(out):
 
 def pond_weed(out):
     """A little pool, about 0.36 m across, with four lily pads, a pale bud and a few fronds of weed standing up."""
-    m, rng = Plant("PlantPondWeed", "QRX.pack scripts/plants.py"), random.Random(9)
+    m, rng = Plant("PlantPondWeed", "QRX.pack tools/plants.py"), random.Random(9)
     water = m.material("water", (0.20, 0.34, 0.44), double=True, roughness=0.15)
     pad = m.material("pad", COLOR["pond-weed"], double=True, roughness=0.5)
     pad_dark = m.material("pad-dark", (0.17, 0.40, 0.22), double=True, roughness=0.5)
@@ -322,7 +322,7 @@ def pond_weed(out):
 
 def acorns(out):
     """Five acorns with their caps, one on top of the others, on an oak leaf about 0.2 m long."""
-    m, rng = Plant("PlantAcorns", "QRX.pack scripts/plants.py"), random.Random(13)
+    m, rng = Plant("PlantAcorns", "QRX.pack tools/plants.py"), random.Random(13)
     leaf_m = m.material("oak-leaf", (0.42, 0.50, 0.22), double=True)
     rib_m = m.material("rib", (0.55, 0.55, 0.30), double=True)
     nut = m.material("nut", COLOR["acorns"], roughness=0.45)
@@ -367,7 +367,7 @@ def acorns(out):
 
 def lichen(out):
     """A flat grey rock, about 0.27 m long and 7 cm high, crusted with pale green and a few ochre lichen patches."""
-    m, rng = Plant("PlantLichen", "QRX.pack scripts/plants.py"), random.Random(17)
+    m, rng = Plant("PlantLichen", "QRX.pack tools/plants.py"), random.Random(17)
     rock_m = m.material("rock", (0.50, 0.49, 0.46), roughness=0.95)
     crust = m.material("lichen", COLOR["lichen"], roughness=1.0)
     ochre = m.material("lichen-ochre", (0.84, 0.66, 0.26), roughness=1.0)

@@ -5,7 +5,7 @@ kibble inside. The bed is an oval cushion, 50 by 38 cm and 9 cm high: a rolled r
 quilted centre. Metres, +Y up, the origin on the floor under each; nothing animates. The scene puts them where a pet
 eats and sleeps, so the pet (a ground actor) walks up to them and stops short.
 
-    python3 scripts/pet.py <out>    ->   <out>/models/bowl.glb and <out>/models/bed.glb
+    python3 tools/pet.py <out>    ->   <out>/models/bowl.glb and <out>/models/bed.glb
 """
 import json, math, random, struct, sys
 
@@ -160,7 +160,7 @@ for k in range(26):
     a = random.uniform(0, 2 * math.pi)
     d = random.uniform(0, 0.040) ** 0.5 * 0.040 ** 0.5
     bowl[KIBBLE].add(sphere(d * math.cos(a), 0.013 + random.uniform(0, 0.006), d * math.sin(a), random.uniform(0.006, 0.009), squash=0.7))
-Writer("QRX.pack scripts/pet.py").write(f"{out}/models/bowl.glb", "bowl", bowl, bowl_materials)
+Writer("QRX.pack tools/pet.py").write(f"{out}/models/bowl.glb", "bowl", bowl, bowl_materials)
 
 
 # ---- the bed --------------------------------------------------------------------------------------------
@@ -182,4 +182,4 @@ bed[CENTRE].add(lathe(centre, segments=40, sx=1.0, sz=0.76))
 for k in range(8):
     a = 2 * math.pi * k / 8
     bed[STITCH].add(sphere(0.10 * math.cos(a), 0.034, 0.076 * math.sin(a), 0.008, squash=0.4))
-Writer("QRX.pack scripts/pet.py").write(f"{out}/models/bed.glb", "bed", bed, bed_materials)
+Writer("QRX.pack tools/pet.py").write(f"{out}/models/bed.glb", "bed", bed, bed_materials)
